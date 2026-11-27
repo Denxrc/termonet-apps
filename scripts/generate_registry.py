@@ -53,21 +53,39 @@ def extract_template_version(content: str) -> int:
         if idx != -1:
             rest = line[idx + len("termonet-version:") :].strip()
             token = rest.split()[0] if rest else ""
-            if token.isdigit():
+            if token.isascii() and token.isdigit():
                 return int(token)
     return 1
 
 
 def escape_toml_str(value: str) -> str:
-    """Formats a single-line TOML string safely."""
-    escaped = (
-        value.replace("\\", "\\\\")
-        .replace('"', '\\"')
-        .replace("\n", "\\n")
-        .replace("\r", "\\r")
-        .replace("\t", "\\t")
-    )
-    return f'"{escaped}"'
+    """Formats a single-line TOML string safely, escaping control characters."""
+    out: list[str] = ['"']
+    for ch in value:
+        if ch == "\\":
+            out.append("\\\\")
+        elif ch == '"':
+            out.append('\\"')
+        elif ch == "\n":
+            out.append("\\n")
+        elif ch == "\r":
+            out.append("\\r")
+        elif ch == "\t":
+            out.append("\\t")
+        elif ord(ch) < 0x20 or ord(ch) == 0x7F:
+            out.append(f"\\u{ord(ch):04x}")
+        else:
+            out.append(ch)
+    out.append('"')
+    return "".join(out)
+
+
+def require_str(mapping: dict[object, object], key: str, context: str) -> str:
+    """Extracts a required string field without coercing non-string types."""
+    val = mapping.get(key)
+    if not isinstance(val, str) or not val.strip():
+        raise ValueError(f"{context} must define a non-empty string for '{key}'")
+    return val.strip()
 
 
 def load_existing_metadata(registry_path: Path) -> dict[str, ProgramMeta]:
@@ -76,16 +94,27 @@ def load_existing_metadata(registry_path: Path) -> dict[str, ProgramMeta]:
         return {}
     with registry_path.open("rb") as handle:
         data = tomllib.load(handle)
+    programs = data.get("programs", [])
+    if not isinstance(programs, list):
+        raise ValueError(f"Invalid 'programs' field in {registry_path}: expected array of tables")
     result: dict[str, ProgramMeta] = {}
-    for item in data.get("programs", []):
-        prog_id = str(item.get("id", "")).strip()
-        if not prog_id:
+    for item in programs:
+        if not isinstance(item, dict):
+            raise ValueError(f"Invalid program entry in {registry_path}: expected table")
+        prog_id = item.get("id")
+        if not isinstance(prog_id, str) or not prog_id.strip():
             continue
-        result[prog_id] = ProgramMeta(
-            category=str(item.get("category", "other")),
-            description=str(item.get("description", "")),
-            description_ru=str(item.get("description_ru", "")),
-            min_termonet_version=str(item.get("min_termonet_version", "1.6.0")),
+        category = item.get("category", "other")
+        description = item.get("description", "")
+        description_ru = item.get("description_ru", "")
+        min_ver = item.get("min_termonet_version", "1.6.0")
+        if not all(isinstance(v, str) for v in (category, description, description_ru, min_ver)):
+            raise ValueError(f"Metadata fields for '{prog_id}' in {registry_path} must be strings")
+        result[prog_id.strip()] = ProgramMeta(
+            category=category,
+            description=description,
+            description_ru=description_ru,
+            min_termonet_version=min_ver,
         )
     return result
 
@@ -125,23 +154,22 @@ def build_registry_toml(repo_root: Path) -> str:
 
     for rule_path in rule_files:
         prog_id = rule_path.stem
-        if not ID_PATTERN.match(prog_id):
+        if not ID_PATTERN.match(prog_id) or len(prog_id) > 64:
             raise ValueError(
-                f"Invalid program id '{prog_id}' from {rule_path.name}: must match {ID_PATTERN.pattern}"
+                f"Invalid program id '{prog_id}' from {rule_path.name}: "
+                f"must be <= 64 chars and match {ID_PATTERN.pattern}"
             )
 
         with rule_path.open("rb") as handle:
             rule_data = tomllib.load(handle)
 
-        name = str(rule_data.get("name", "")).strip()
-        if not name:
-            raise ValueError(f"Rule {rule_path.name} is missing non-empty 'name'")
+        name = require_str(rule_data, "name", f"Rule {rule_path.name}")
 
         rule_version = rule_data.get("version", 1)
-        if not isinstance(rule_version, int) or rule_version < 1:
+        if isinstance(rule_version, bool) or not isinstance(rule_version, int) or rule_version < 1:
             raise ValueError(f"Rule {rule_path.name} has invalid 'version': {rule_version!r}")
 
-        template_rel_name = str(rule_data.get("template", "")).strip()
+        template_rel_name = require_str(rule_data, "template", f"Rule {rule_path.name}")
         expected_template_name = f"{prog_id}.tmpl"
         if template_rel_name != expected_template_name:
             raise ValueError(
