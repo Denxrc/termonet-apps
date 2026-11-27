@@ -1,0 +1,139 @@
+<div align="center">
+
+```text
+▀█▀ █▀▀▀ █▀▀█ █▀▄▀█ █▀▀█ █▄ █ █▀▀▀ ▀█▀    █▀▀█ █▀▀█ █▀▀█ █▀▀▀
+ █  █▀▀  █▄▄▀ █ █ █ █  █ █ ▀█ █▀▀   █     █▄▄█ █  █ █  █ ▀▀▀█
+ █  █▄▄▄ █  █ █   █ █▄▄█ █  █ █▄▄▄  █     █  █ █▀▀▀ █▀▀▀ ▀▀▀▀
+```
+
+**Official Application Rules and Material You Templates Registry for [Termonet](https://github.com/Denxrc/termonet)**
+
+[![Validate](https://img.shields.io/github/actions/workflow/status/Denxrc/termonet-apps/validate.yml?branch=main&label=Validate&logo=githubactions&logoColor=white)](https://github.com/Denxrc/termonet-apps/actions/workflows/validate.yml)
+[![Termonet](https://img.shields.io/badge/termonet-v1.6.0%2B-blue?logo=rust&logoColor=white)](https://github.com/Denxrc/termonet)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[English](README.md) · [Русский](README.ru.md) · [Main Termonet Repo](https://github.com/Denxrc/termonet)
+
+</div>
+
+---
+
+## ▸ Overview
+
+**termonet-apps** is the official decoupled package repository for **Termonet** (`v1.6.0+`). Instead of hardcoding application configs inside the Rust binary, Termonet fetches lightweight catalog metadata from `registry.toml` and downloads only the `.toml` rule and `.tmpl` MiniJinja template pairs you choose.
+
+---
+
+## ▸ Supported Applications
+
+| ID | Program | Category | Output Path | Target Config |
+| :--- | :--- | :--- | :--- | :--- |
+| `hyprland` | Hyprland | `compositor` | `~/.config/hypr/colors.lua` | `~/.config/hypr/hyprland.lua` |
+| `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
+| `rofi` | Rofi | `launcher` | `~/.config/rofi/colors.rasi` | `~/.config/rofi/config.rasi` |
+| `waybar` | Waybar | `bar` | `~/.config/waybar/colors.css` | `~/.config/waybar/style.css` |
+
+---
+
+## ▸ Usage in Termonet
+
+Termonet automatically creates `~/.config/termonet/repos/official.toml` pointing to this repository:
+
+```bash
+termonet --list-rules             # Browse installed and available apps
+termonet --install kitty          # Download and enable Kitty rule + template
+termonet --update-rules           # Update installed rules (skips local edits)
+termonet --remove-rule kitty      # Uninstall tracked files for Kitty
+```
+
+### Connecting a Custom Repository
+
+Create a new `.toml` file inside `~/.config/termonet/repos/` (for example `my-rice.toml`):
+
+```toml
+name = "my-rice"
+url = "https://raw.githubusercontent.com/<user>/<repo>/main"
+priority = 100
+enabled = true
+```
+
+Higher `priority` values take precedence over `official` (`priority = 0`) when discovering new apps with matching IDs.
+
+---
+
+## ▸ Repository Structure
+
+```text
+termonet-apps/
+├── registry.toml                 # Master index fetched by Termonet
+├── rules/
+│   └── <id>.toml                 # ProgramRule TOML definitions
+├── templates/
+│   └── <id>.tmpl                 # MiniJinja color templates
+├── scripts/
+│   └── generate_registry.py      # Recomputes versions and SHA-256 digests
+└── .github/workflows/
+    └── validate.yml              # CI check for TOML, Jinja syntax, and SHA-256
+```
+
+---
+
+## ▸ Contributing a New Program
+
+To add support for a new application `<id>` (must match `^[a-z0-9][a-z0-9_-]*$`):
+
+1. **Create the rule file `rules/<id>.toml`:**
+   ```toml
+   version = 1
+   name = "Foot"
+   template = "foot.tmpl"         # MUST match "<id>.tmpl"
+   output_path = "~/.config/foot/colors-termonet.ini"
+   target_config = "~/.config/foot/foot.ini"      # optional
+   import_line = "include=~/.config/foot/colors-termonet.ini" # optional
+   import_position = "bottom"     # "top" | "bottom" (optional, default: "top")
+   comment_style = "hash"         # "hash" | "blockcss" | "slash" | "doubledash" (optional)
+   reload_cmd = ""                # optional shell reload command
+   ```
+
+2. **Create the MiniJinja template `templates/<id>.tmpl`:**
+   Include `# termonet-version: 1` (or matching comment style) in the first 10 lines:
+   ```ini
+   # termonet-version: 1
+   [colors]
+   background = {{ terminal.background.strip }}
+   foreground = {{ terminal.foreground.strip }}
+   regular0 = {{ terminal.color0.strip }}
+   ...
+   bright7 = {{ terminal.color15.strip }}
+   ```
+
+   <details>
+   <summary>Available Template Variables & Filters</summary>
+
+   - **Active scheme (`active.*` / `theme.*`)** and explicit **`dark.*` / `light.*`**:
+     `primary`, `on_primary`, `primary_container`, `on_primary_container`, `secondary`, `on_secondary`, `secondary_container`, `on_secondary_container`, `tertiary`, `on_tertiary`, `error`, `on_error`, `surface`, `on_surface`, `surface_variant`, `on_surface_variant`, `background`, `on_background`, `outline`.
+   - **Terminal ANSI (`terminal.*`, `terminal_dark.*`, `terminal_light.*`)**:
+     `color0`..`color15`, `background`, `foreground`, `cursor`.
+   - **Root field**: `seed_color`.
+   - **Color properties & filters**:
+     `.hex` (`#adc6ff`), `.strip` (`adc6ff`), `.rgb` (`173, 198, 255`), `.r`/`.g`/`.b`, `| hex`, `| strip`, `| stripped`, `| rgb`, `| hypr_rgb`, `| hypr_rgba("ee")`.
+
+   </details>
+
+3. **Regenerate and validate `registry.toml`:**
+   ```bash
+   python3 scripts/generate_registry.py
+   # Edit category / description / description_ru / min_termonet_version in registry.toml if needed
+   python3 scripts/generate_registry.py
+   python3 scripts/generate_registry.py --check
+   ```
+
+4. **Open a Pull Request** — CI automatically checks TOML validity, Jinja syntax, version sync, and SHA-256 checksums.
+
+---
+
+<div align="center">
+
+<sub>MIT License · Part of the <a href="https://github.com/Denxrc/termonet">Termonet</a> ecosystem · <a href="README.ru.md">Русская версия</a></sub>
+
+</div>

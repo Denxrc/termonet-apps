@@ -1,0 +1,41 @@
+name: Validate Registry
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate registry.toml, Rules & Templates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Validate registry index and SHA-256 checksums
+        run: python3 scripts/generate_registry.py --check
+
+      - name: Check MiniJinja template syntax
+        run: |
+          python3 -m venv .ci-venv
+          .ci-venv/bin/pip install --no-cache-dir minijinja
+          .ci-venv/bin/python - <<'PY'
+          import pathlib
+          import minijinja
+
+          env = minijinja.Environment()
+          for filter_name in ("hex", "strip", "stripped", "rgb", "hypr_rgb", "hypr_rgba"):
+              env.add_filter(filter_name, lambda v, *a: str(v))
+
+          for tmpl_path in sorted(pathlib.Path("templates").glob("*.tmpl")):
+              env.add_template(tmpl_path.name, tmpl_path.read_text(encoding="utf-8"))
+              print(f"OK: {tmpl_path}")
+          PY
