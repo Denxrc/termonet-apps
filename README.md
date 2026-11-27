@@ -71,9 +71,9 @@ termonet-apps/
 ├── templates/
 │   └── <id>.tmpl                 # MiniJinja color templates
 ├── scripts/
-│   └── generate_registry.py      # Recomputes versions and SHA-256 digests
+│   └── generate_registry.py      # Compact SHA-256 & version indexer (run automatically by CI)
 └── .github/workflows/
-    └── validate.yml              # CI check for TOML, Jinja syntax, and SHA-256
+    └── validate.yml              # CI check + auto-updates registry.toml on push to main
 ```
 
 ---
@@ -120,15 +120,16 @@ To add support for a new application `<id>` (must match `^[a-z0-9][a-z0-9_-]*$`)
 
    </details>
 
-3. **Regenerate and validate `registry.toml`:**
-   ```bash
-   python3 scripts/generate_registry.py
-   # Edit category / description / description_ru / min_termonet_version in registry.toml if needed
-   python3 scripts/generate_registry.py
-   python3 scripts/generate_registry.py --check
-   ```
+3. **Commit & push (or open a Pull Request) — no manual hash step required!**
+   - **On Pull Requests:** GitHub Actions validates `rules/*.toml`, checks MiniJinja syntax in `templates/*.tmpl` (`--validate-only`), and does not require updating `registry.toml` manually.
+   - **On push / merge to `main`:** GitHub Actions automatically runs `scripts/generate_registry.py`, recomputes `rule_sha256` / `template_sha256` and versions, and commits `registry.toml` back with `[skip ci]`.
+   - **Local / Metadata Updates:** If you want to customize `category`, `description`, `description_ru`, or `min_termonet_version` in `registry.toml`, edit those fields directly in `registry.toml` (existing metadata is preserved on future runs), or run locally:
+     ```bash
+     python3 scripts/generate_registry.py          # Update registry.toml locally
+     python3 scripts/generate_registry.py --check  # Verify registry.toml is up to date
+     ```
 
-4. **Open a Pull Request** — CI automatically checks TOML validity, Jinja syntax, version sync, and SHA-256 checksums.
+   > **Note for Custom Forks:** If you fork this repository to host your own registry, make sure **Settings → Actions → General → Workflow permissions** is set to **Read and write permissions** so CI can auto-commit `registry.toml`.
 
 ---
 

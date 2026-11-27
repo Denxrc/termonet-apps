@@ -71,9 +71,9 @@ termonet-apps/
 ├── templates/
 │   └── <id>.tmpl                 # Шаблоны цветов MiniJinja
 ├── scripts/
-│   └── generate_registry.py      # Пересчёт версий и SHA-256 контрольных сумм
+│   └── generate_registry.py      # Компактный индексатор версий и SHA-256 (запускается CI)
 └── .github/workflows/
-    └── validate.yml              # CI-проверка TOML, синтаксиса Jinja и SHA-256
+    └── validate.yml              # CI-проверка и автообновление registry.toml при пуше в main
 ```
 
 ---
@@ -120,15 +120,16 @@ termonet-apps/
 
    </details>
 
-3. **Пересоберите и проверьте `registry.toml`:**
-   ```bash
-   python3 scripts/generate_registry.py
-   # При необходимости заполните category / description / description_ru / min_termonet_version в registry.toml
-   python3 scripts/generate_registry.py
-   python3 scripts/generate_registry.py --check
-   ```
+3. **Сделайте push (или откройте Pull Request) — вручную считать хэши не нужно!**
+   - **В Pull Request:** GitHub Actions автоматически проверяет `rules/*.toml` и синтаксис MiniJinja в `templates/*.tmpl` (`--validate-only`), не требуя ручного обновления `registry.toml`.
+   - **При push / merge в `main`:** GitHub Actions сам запускает `scripts/generate_registry.py`, пересчитывает `rule_sha256` / `template_sha256` и версии, а затем коммитит обновлённый `registry.toml` с `[skip ci]`.
+   - **Локально / правка метаданных:** чтобы задать `category`, `description`, `description_ru` или `min_termonet_version`, отредактируйте эти поля в `registry.toml` (при последующих запусках они сохранятся), либо запустите скрипт вручную:
+     ```bash
+     python3 scripts/generate_registry.py          # Обновить registry.toml локально
+     python3 scripts/generate_registry.py --check  # Проверить актуальность индекса
+     ```
 
-4. **Откройте Pull Request** — CI автоматически проверит валидность TOML, синтаксис шаблонов, совпадение версий и контрольные суммы SHA-256.
+   > **Подсказка для форков и своих репозиториев:** если вы форкнете этот репозиторий под свой набор конфигов, включите **Settings → Actions → General → Workflow permissions → Read and write permissions**, чтобы GitHub Actions мог автоматически коммитить `registry.toml`.
 
 ---
 
