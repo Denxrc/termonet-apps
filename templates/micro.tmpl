@@ -1,0 +1,62 @@
+# ==============================================================================
+# Termonet Micro Editor Material You Colorscheme
+# Generated automatically by Termonet
+# termonet-version: 1
+# ==============================================================================
+
+# Base text (omit background to preserve terminal transparency/blur)
+color-link default "{{ terminal.foreground.hex }}"
+
+# Syntax highlighting
+color-link comment "italic {{ terminal.color8.hex }}"
+color-link identifier "{{ terminal.color4.hex }}"
+color-link identifier.class "{{ active.tertiary.hex }}"
+color-link identifier.var "{{ terminal.foreground.hex }}"
+color-link constant "{{ terminal.color5.hex }}"
+color-link constant.number "{{ terminal.color11.hex }}"
+color-link constant.string "{{ terminal.color2.hex }}"
+color-link constant.string.char "{{ terminal.color10.hex }}"
+color-link constant.specialChar "{{ terminal.color6.hex }}"
+color-link statement "{{ active.primary.hex }}"
+color-link symbol "{{ terminal.color6.hex }}"
+color-link symbol.brackets "{{ active.on_surface_variant.hex }}"
+color-link symbol.operator "{{ active.primary.hex }}"
+color-link symbol.tag "{{ terminal.color5.hex }}"
+color-link preproc "{{ terminal.color3.hex }}"
+color-link type "{{ terminal.color14.hex }}"
+color-link type.keyword "{{ active.primary.hex }}"
+color-link special "{{ active.tertiary.hex }}"
+color-link underlined "underline {{ active.primary.hex }}"
+color-link error "bold {{ active.on_error.hex }},{{ active.error.hex }}"
+color-link todo "bold {{ active.on_tertiary.hex }},{{ active.tertiary.hex }}"
+
+# Selection & search
+color-link selection "{{ active.on_primary_container.hex }},{{ active.primary_container.hex }}"
+color-link hlsearch "{{ active.on_secondary_container.hex }},{{ active.secondary_container.hex }}"
+color-link match-brace "{{ active.on_primary.hex }},{{ active.primary.hex }}"
+
+# UI elements
+color-link statusline "{{ active.on_surface.hex }},{{ active.surface_variant.hex }}"
+color-link statusline.inactive "{{ active.on_surface_variant.hex }},{{ active.surface.hex }}"
+color-link statusline.suggestions "{{ active.on_surface.hex }},{{ active.surface_variant.hex }}"
+color-link tabbar "{{ active.on_surface_variant.hex }},{{ active.surface.hex }}"
+color-link tabbar.active "bold {{ active.on_primary_container.hex }},{{ active.primary_container.hex }}"
+color-link indent-char "{{ active.surface_variant.hex }}"
+color-link line-number "{{ terminal.color8.hex }}"
+color-link current-line-number "bold {{ active.primary.hex }}"
+color-link cursor-line "{{ active.surface_variant.hex }}"
+color-link color-column "{{ active.surface_variant.hex }}"
+color-link scrollbar "{{ active.primary.hex }},{{ active.surface.hex }}"
+color-link divider "{{ active.outline.hex }}"
+color-link message "{{ active.on_surface.hex }}"
+color-link error-message "bold {{ active.error.hex }}"
+
+# Gutter & diff
+color-link gutter-info "{{ terminal.color4.hex }}"
+color-link gutter-warning "{{ terminal.color3.hex }}"
+color-link gutter-error "{{ active.error.hex }}"
+color-link diff-added "{{ terminal.color2.hex }}"
+color-link diff-modified "{{ terminal.color3.hex }}"
+color-link diff-deleted "{{ active.error.hex }}"
+color-link tab-error "{{ active.error.hex }}"
+color-link trailingws "{{ active.error.hex }}"

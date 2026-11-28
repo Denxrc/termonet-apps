@@ -1,5 +1,5 @@
-version = 2
-name = "Hyprland"
+version = 3
+name = "Hyprland Lua"
 template = "hyprland.tmpl"
 output_path = "~/.config/hypr/colors.lua"
 target_config = "~/.config/hypr/hyprland.lua"

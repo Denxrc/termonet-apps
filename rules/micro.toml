@@ -1,0 +1,4 @@
+version = 1
+name = "Micro"
+template = "micro.tmpl"
+output_path = "~/.config/micro/colorschemes/termonet.micro"

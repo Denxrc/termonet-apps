@@ -28,10 +28,35 @@
 
 | ID | Program | Category | Output Path | Target Config |
 | :--- | :--- | :--- | :--- | :--- |
-| `hyprland` | Hyprland | `compositor` | `~/.config/hypr/colors.lua` | `~/.config/hypr/hyprland.lua` |
+| `btop` | btop | `other` | `~/.config/btop/themes/termonet.theme` | `~/.config/btop/btop.conf` |
+| `gtk-3` | GTK 3 | `gtk` | `~/.config/gtk-3.0/colors.css` | `~/.config/gtk-3.0/gtk.css` |
+| `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css` |
+| `hyprland` | Hyprland Lua | `compositor` | `~/.config/hypr/colors.lua` | `~/.config/hypr/hyprland.lua` |
+| `hyprland-conf` | Hyprland Conf | `compositor` | `~/.config/hypr/colors-termonet.conf` | `~/.config/hypr/hyprland.conf` |
 | `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
+| `mako` | Mako | `notification` | `~/.config/mako/colors-termonet` | `~/.config/mako/config` |
+| `micro` | Micro | `editor` | `~/.config/micro/colorschemes/termonet.micro` | `—` |
+| `niri` | Niri | `compositor` | `~/.config/niri/colors.kdl` | `~/.config/niri/config.kdl` |
+| `obs-studio` | OBS Studio | `other` | `~/.config/obs-studio/themes/termonet.ovt` | `—` |
+| `qt6ct` | Qt6ct | `other` | `~/.config/qt6ct/colors/termonet.conf` | `—` |
 | `rofi` | Rofi | `launcher` | `~/.config/rofi/colors.rasi` | `~/.config/rofi/config.rasi` |
 | `waybar` | Waybar | `bar` | `~/.config/waybar/colors.css` | `~/.config/waybar/style.css` |
+| `yazi` | Yazi | `other` | `~/.config/yazi/flavors/termonet.yazi/flavor.toml` | `—` |
+
+> [!NOTE]
+> **GTK 3 (`gtk-3`):** GTK 3 only reads Material You variables (`@window_bg_color`, `@accent_bg_color`, etc.) when an `adw-gtk3` theme is active (default `Adwaita` ignores them). Because Termonet `v1.6.0` manages a single output file and import line per rule, automatic creation of `settings.ini` requires a future Termonet update (`ensure_files` / `is_dark`). For now, install `adw-gtk3` and enable it manually once via `~/.config/gtk-3.0/settings.ini` (or `gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3`):
+>
+> ```ini
+> [Settings]
+> gtk-theme-name=adw-gtk3-dark
+> gtk-application-prefer-dark-theme=1
+> ```
+>
+> **One-time activation for standalone themes (`micro`, `yazi`, `obs-studio`, `qt6ct`):**
+> - **Micro:** press `Ctrl+E` and run `set colorscheme termonet` (or add `"colorscheme": "termonet"` to `~/.config/micro/settings.json`).
+> - **Yazi:** add `[flavor]` to `~/.config/yazi/theme.toml` (`dark = "termonet"` and `light = "termonet"`).
+> - **OBS Studio:** select Theme `Yami` and Style `Termonet` once in **Settings → Appearance** (OBS 30.2+); restart OBS to see updated colors.
+> - **Qt6ct:** ensure `QT_QPA_PLATFORMTHEME=qt6ct` is set, open `qt6ct` → **Appearance → Palette: Custom → Color scheme: `termonet`**.
 
 ---
 

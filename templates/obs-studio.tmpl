@@ -1,0 +1,93 @@
+/* ==============================================================================
+ * Termonet OBS Studio Material You Variant Theme (extends Yami)
+ * Generated automatically by Termonet
+ * termonet-version: 2
+ * ============================================================================== */
+
+@OBSThemeMeta {
+    name: 'Termonet';
+    id: 'com.obsproject.Yami.Termonet';
+    extends: 'com.obsproject.Yami';
+    author: 'Termonet';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    /* Smooth 8-step surface ramp matching Yami's luminance progression */
+    --grey8: {{ terminal_dark.color0.hex }};
+    --grey7: {{ dark.background.hex }};
+    --grey6: rgb({{ (dark.surface.r * 3 + dark.surface_variant.r) // 4 }}, {{ (dark.surface.g * 3 + dark.surface_variant.g) // 4 }}, {{ (dark.surface.b * 3 + dark.surface_variant.b) // 4 }});
+    --grey5: rgb({{ (dark.surface.r + dark.surface_variant.r) // 2 }}, {{ (dark.surface.g + dark.surface_variant.g) // 2 }}, {{ (dark.surface.b + dark.surface_variant.b) // 2 }});
+    --grey4: rgb({{ (dark.surface.r + dark.surface_variant.r * 3) // 4 }}, {{ (dark.surface.g + dark.surface_variant.g * 3) // 4 }}, {{ (dark.surface.b + dark.surface_variant.b * 3) // 4 }});
+    --grey3: {{ dark.surface_variant.hex }};
+    --grey2: rgb({{ (dark.surface_variant.r * 3 + dark.outline.r) // 4 }}, {{ (dark.surface_variant.g * 3 + dark.outline.g) // 4 }}, {{ (dark.surface_variant.b * 3 + dark.outline.b) // 4 }});
+    --grey1: rgb({{ (dark.surface_variant.r + dark.outline.r) // 2 }}, {{ (dark.surface_variant.g + dark.outline.g) // 2 }}, {{ (dark.surface_variant.b + dark.outline.b) // 2 }});
+
+    /* Base layout colors */
+    --bg_window: var(--grey7);
+    --bg_base: var(--grey6);
+    --bg_preview: var(--grey8);
+
+    /* Accent ramp (container tones for filled backgrounds, primary for borders/sliders) */
+    --blue1: {{ dark.primary.hex }};
+    --blue2: {{ dark.primary.hex }};
+    --blue3: {{ dark.primary_container.hex }};
+    --blue4: {{ dark.secondary_container.hex }};
+    --blue5: {{ dark.surface_variant.hex }};
+
+    --primary: {{ dark.primary_container.hex }};
+    --primary_light: {{ dark.primary.hex }};
+    --primary_lighter: {{ dark.primary.hex }};
+    --primary_dark: {{ dark.secondary_container.hex }};
+    --primary_darker: {{ dark.surface_variant.hex }};
+
+    /* Typography */
+    --text: {{ dark.on_surface.hex }};
+    --text_light: {{ dark.on_background.hex }};
+    --text_muted: {{ dark.on_surface_variant.hex }};
+    --text_disabled: {{ dark.outline.hex }};
+
+    /* Interactive highlights and borders */
+    --highlight_color: {{ dark.primary.hex }};
+    --input_border_focus: {{ dark.primary.hex }};
+    --tab_border_selected: {{ dark.primary.hex }};
+    --list_item_bg_selected: {{ dark.primary_container.hex }};
+    --list_item_bg_hover: var(--grey5);
+
+    /* Qt QPalette mappings */
+    --palette_window: var(--bg_window);
+    --palette_windowText: var(--text);
+    --palette_base: var(--bg_base);
+    --palette_light: var(--grey2);
+    --palette_mid: var(--grey7);
+    --palette_dark: var(--grey6);
+    --palette_text: var(--text);
+    --palette_highlight: {{ dark.primary_container.hex }};
+    --palette_highlightedText: {{ dark.on_primary_container.hex }};
+    --palette_button: var(--grey4);
+    --palette_buttonText: var(--text);
+    --palette_link: {{ dark.primary.hex }};
+    --palette_linkVisited: {{ dark.tertiary.hex }};
+}
+
+/* Guarantee readable foreground text on filled Material You selection/active controls */
+QPushButton:checked,
+QListView::item:selected,
+QListWidget::item:selected,
+QMenuBar::item:selected,
+QMenu::item:selected,
+.button-primary,
+.button-primary:hover,
+.button-primary:focus {
+    background-color: {{ dark.primary_container.hex }};
+    color: {{ dark.on_primary_container.hex }};
+}
+
+QPushButton:checked {
+    border-color: {{ dark.primary.hex }};
+}
+
+QSlider::sub-page:horizontal,
+QSlider::add-page:vertical {
+    background-color: {{ dark.primary.hex }};
+}

@@ -1,0 +1,9 @@
+version = 1
+name = "Mako"
+template = "mako.tmpl"
+output_path = "~/.config/mako/colors-termonet"
+target_config = "~/.config/mako/config"
+import_line = "include=~/.config/mako/colors-termonet"
+import_position = "top"
+comment_style = "hash"
+reload_cmd = "makoctl reload"

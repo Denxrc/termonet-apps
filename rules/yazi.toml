@@ -1,0 +1,4 @@
+version = 2
+name = "Yazi"
+template = "yazi.tmpl"
+output_path = "~/.config/yazi/flavors/termonet.yazi/flavor.toml"

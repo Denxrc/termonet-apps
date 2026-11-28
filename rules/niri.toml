@@ -1,0 +1,9 @@
+version = 1
+name = "Niri"
+template = "niri.tmpl"
+output_path = "~/.config/niri/colors.kdl"
+target_config = "~/.config/niri/config.kdl"
+import_line = "include \"colors.kdl\""
+import_position = "bottom"
+comment_style = "slash"
+reload_cmd = "niri msg action load-config-file"

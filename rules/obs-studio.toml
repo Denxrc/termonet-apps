@@ -1,0 +1,4 @@
+version = 2
+name = "OBS Studio"
+template = "obs-studio.tmpl"
+output_path = "~/.config/obs-studio/themes/termonet.ovt"

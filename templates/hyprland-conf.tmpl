@@ -1,0 +1,36 @@
+# ==============================================================================
+# Termonet Hyprland (.conf) Material You Color Palette
+# Generated automatically by Termonet
+# termonet-version: 1
+# ==============================================================================
+
+# Core Material You roles
+$primary = {{ active.primary | hypr_rgb }}
+$on_primary = {{ active.on_primary | hypr_rgb }}
+$primary_container = {{ active.primary_container | hypr_rgb }}
+$on_primary_container = {{ active.on_primary_container | hypr_rgb }}
+
+$secondary = {{ active.secondary | hypr_rgb }}
+$on_secondary = {{ active.on_secondary | hypr_rgb }}
+$secondary_container = {{ active.secondary_container | hypr_rgb }}
+$on_secondary_container = {{ active.on_secondary_container | hypr_rgb }}
+
+$tertiary = {{ active.tertiary | hypr_rgb }}
+$on_tertiary = {{ active.on_tertiary | hypr_rgb }}
+
+$error = {{ active.error | hypr_rgb }}
+$on_error = {{ active.on_error | hypr_rgb }}
+
+$surface = {{ active.surface | hypr_rgb }}
+$on_surface = {{ active.on_surface | hypr_rgb }}
+$surface_variant = {{ active.surface_variant | hypr_rgb }}
+$on_surface_variant = {{ active.on_surface_variant | hypr_rgb }}
+
+$background = {{ terminal.background | hypr_rgb }}
+$foreground = {{ terminal.foreground | hypr_rgb }}
+$outline = {{ active.outline | hypr_rgb }}
+
+# Hyprland window border presets (general:col.active_border / col.inactive_border)
+$active_border_1 = {{ active.primary | hypr_rgba("ee") }}
+$active_border_2 = {{ active.secondary | hypr_rgba("ee") }}
+$inactive_border = {{ active.surface_variant | hypr_rgba("aa") }}

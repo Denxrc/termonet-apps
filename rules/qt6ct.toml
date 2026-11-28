@@ -1,0 +1,4 @@
+version = 3
+name = "Qt6ct"
+template = "qt6ct.tmpl"
+output_path = "~/.config/qt6ct/colors/termonet.conf"

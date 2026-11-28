@@ -1,0 +1,9 @@
+version = 1
+name = "Hyprland Conf"
+template = "hyprland-conf.tmpl"
+output_path = "~/.config/hypr/colors-termonet.conf"
+target_config = "~/.config/hypr/hyprland.conf"
+import_line = "source = ~/.config/hypr/colors-termonet.conf"
+import_position = "top"
+comment_style = "hash"
+reload_cmd = "hyprctl reload"

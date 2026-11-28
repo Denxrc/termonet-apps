@@ -3,17 +3,73 @@
 schema_version = 1
 
 [[programs]]
+id = "btop"
+name = "btop"
+category = "other"
+description = "btop resource monitor Material You and ANSI gradient theme"
+description_ru = "Тема Material You и градиенты ANSI для системного монитора btop"
+rule = "rules/btop.toml"
+template = "templates/btop.tmpl"
+rule_version = 2
+template_version = 2
+min_termonet_version = "1.6.0"
+rule_sha256 = "816db3e697da4d40bac132aa671cbd6175bd92ead6d4882e26d982ae3f13c644"
+template_sha256 = "e8cfebb63432e63a7f794c954457500913a5e8e6e3bcfad73f105203b9d53b7a"
+
+[[programs]]
+id = "gtk-3"
+name = "GTK 3"
+category = "gtk"
+description = "GTK 3 and adw-gtk3 Material You @define-color CSS palette"
+description_ru = "Палитра Material You (@define-color CSS) для GTK 3 и adw-gtk3"
+rule = "rules/gtk-3.toml"
+template = "templates/gtk-3.tmpl"
+rule_version = 2
+template_version = 2
+min_termonet_version = "1.6.0"
+rule_sha256 = "08ab4ff26b0eeedc95368a11d5ea16abd0cb232f7b8eaf0c18ddaaa0fd467e31"
+template_sha256 = "d6d55fce83d06bb1053ce9536234cdce29c53f521810071facc8ba4c6f464343"
+
+[[programs]]
+id = "gtk-4"
+name = "GTK 4"
+category = "gtk"
+description = "GTK 4 and Libadwaita Material You @define-color CSS palette"
+description_ru = "Палитра Material You (@define-color CSS) для GTK 4 и Libadwaita"
+rule = "rules/gtk-4.toml"
+template = "templates/gtk-4.tmpl"
+rule_version = 2
+template_version = 2
+min_termonet_version = "1.6.0"
+rule_sha256 = "aadb0ab52d765268ddfa7c4df6f6400f37a3b0f51baf9d4912620cf5078c8fc5"
+template_sha256 = "f3d12a45b3e83ffaf306a2804f537e4a5f5f43f92807ad882c3a314cba049422"
+
+[[programs]]
+id = "hyprland-conf"
+name = "Hyprland Conf"
+category = "compositor"
+description = "Classic Hyprland (.conf) Material You color variables and border presets"
+description_ru = "Переменные цветов Material You и пресеты границ для классического Hyprland (.conf)"
+rule = "rules/hyprland-conf.toml"
+template = "templates/hyprland-conf.tmpl"
+rule_version = 1
+template_version = 1
+min_termonet_version = "1.6.0"
+rule_sha256 = "b9fda21bb90e31ead3191dec6f805adcc7cfb3210243efea708ae38200683483"
+template_sha256 = "1da9b20211240481678c1e9c051714bbb82b8f606fc8907a56b76b205ac2c02d"
+
+[[programs]]
 id = "hyprland"
-name = "Hyprland"
+name = "Hyprland Lua"
 category = "compositor"
 description = "Hyprland 0.55+ Lua window borders and Material You palette"
 description_ru = "Границы окон и палитра Material You для Hyprland 0.55+ (Lua)"
 rule = "rules/hyprland.toml"
 template = "templates/hyprland.tmpl"
-rule_version = 2
+rule_version = 3
 template_version = 4
 min_termonet_version = "1.6.0"
-rule_sha256 = "862aece3cef5f270ebf88f8bc2ea7fdf956ef0c9f26734787ca024f1f76e27c7"
+rule_sha256 = "97e816554e91886401a17ae4eeeaea45aae7ac65d50c73f1d574941ebe9c1049"
 template_sha256 = "a9c3eb610a041e450f5b2145d3f401ee77a6ea5ebba3edb59587d3d61efdf8f6"
 
 [[programs]]
@@ -29,6 +85,76 @@ template_version = 4
 min_termonet_version = "1.6.0"
 rule_sha256 = "01011b49f2f6c29db35a8fa80424b05ca532885d254b6c267bd1e501680d63db"
 template_sha256 = "c618bad0d03722dd58653d23f2f52f0a90f60d2d20bf056023e282338e26ad4a"
+
+[[programs]]
+id = "mako"
+name = "Mako"
+category = "notification"
+description = "Mako Wayland notification daemon Material You colors and urgency presets"
+description_ru = "Цвета Material You и уровни срочности для демона уведомлений Mako"
+rule = "rules/mako.toml"
+template = "templates/mako.tmpl"
+rule_version = 1
+template_version = 1
+min_termonet_version = "1.6.0"
+rule_sha256 = "e3e8eebe9d16704fc49763947619c45a0a1bc0b90e7590762a5584689106cbde"
+template_sha256 = "92188842a9e9b7a3b41556d128381722ed28f3cbed6b4ba62bfcca585fb1e2a8"
+
+[[programs]]
+id = "micro"
+name = "Micro"
+category = "editor"
+description = "Micro terminal editor Material You truecolor colorscheme"
+description_ru = "Truecolor-палитра Material You для терминального редактора Micro"
+rule = "rules/micro.toml"
+template = "templates/micro.tmpl"
+rule_version = 1
+template_version = 1
+min_termonet_version = "1.6.0"
+rule_sha256 = "a8dad4960011084fc762b24bdab8a54433abcc21c38ebace3e48523d2471969b"
+template_sha256 = "0b67a8890abe798503810ece33fb959bfd5715cd1eaa0719800b190bb5e2f759"
+
+[[programs]]
+id = "niri"
+name = "Niri"
+category = "compositor"
+description = "Niri scrollable-tiling Wayland compositor KDL focus ring, border, and tab colors"
+description_ru = "Цвета focus-ring, границ, вкладок и теней Material You для композитора Niri (KDL)"
+rule = "rules/niri.toml"
+template = "templates/niri.tmpl"
+rule_version = 1
+template_version = 1
+min_termonet_version = "1.6.0"
+rule_sha256 = "690eaacca7d1cdfcbc02434d95d9bc4615b7519bc6b3617ba0ab642ab5ea10ec"
+template_sha256 = "22d114e974a14d998ce300d6e71e293062b953d9410647b0a3532ffc21e46800"
+
+[[programs]]
+id = "obs-studio"
+name = "OBS Studio"
+category = "other"
+description = "OBS Studio 30.2+ Yami Material You variant theme (.ovt)"
+description_ru = "Вариант темы Material You (.ovt на базе Yami) для OBS Studio 30.2+"
+rule = "rules/obs-studio.toml"
+template = "templates/obs-studio.tmpl"
+rule_version = 2
+template_version = 2
+min_termonet_version = "1.6.0"
+rule_sha256 = "6cf847f712b1d190973195cf3fcf5a44f29db3eb79b74d68638c559623e5c797"
+template_sha256 = "bf43bbd9908afa1663a62c128d7bb59719f6c8b3fae71c76895eead572e503a9"
+
+[[programs]]
+id = "qt6ct"
+name = "Qt6ct"
+category = "other"
+description = "Qt 6 (qt6ct) Material You 22-role QPalette color scheme"
+description_ru = "Цветовая схема Material You (22 роли QPalette) для Qt 6 (qt6ct)"
+rule = "rules/qt6ct.toml"
+template = "templates/qt6ct.tmpl"
+rule_version = 3
+template_version = 3
+min_termonet_version = "1.6.0"
+rule_sha256 = "68cd191667e2dceb88dd9f4b9b3b081fbb58ed5e68d4e9031c93c2b7edd75968"
+template_sha256 = "9e30b8e4bff47b287ff25bdbbc1436f21725ede5abdfb87b99423c28db25fe7b"
 
 [[programs]]
 id = "rofi"
@@ -57,3 +183,17 @@ template_version = 4
 min_termonet_version = "1.6.0"
 rule_sha256 = "8c3a648def7246e818905d0d98156b8aa18df5e2e9db818e2a9e50ca7630952e"
 template_sha256 = "8f8f48566e9d6f60341c9490e5a7842fc0c2f53565ac9eeea0a50479be89abcb"
+
+[[programs]]
+id = "yazi"
+name = "Yazi"
+category = "other"
+description = "Yazi terminal file manager Material You flavor (flavor.toml)"
+description_ru = "Оформление (flavor.toml) Material You для файлового менеджера Yazi"
+rule = "rules/yazi.toml"
+template = "templates/yazi.tmpl"
+rule_version = 2
+template_version = 2
+min_termonet_version = "1.6.0"
+rule_sha256 = "23466ba1b8412bcd95f4b1cba20086538a05c05a4814d63466a6692d6a6005f5"
+template_sha256 = "111e2a2e1495a0d853bfc2d4e6d3f5cf702c40803ea84fd661f240c0f45eb091"

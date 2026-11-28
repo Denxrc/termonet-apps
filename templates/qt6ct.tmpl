@@ -1,0 +1,31 @@
+; ==============================================================================
+; Termonet Qt6ct Material You Color Scheme (Qt 6.6+ 22-role QPalette)
+; Generated automatically by Termonet
+; termonet-version: 3
+; ==============================================================================
+{%- set hx = "0123456789abcdef" -%}
+{%- set base_r = (active.surface.r * 82 + active.surface_variant.r * 18) // 100 -%}
+{%- set base_g = (active.surface.g * 82 + active.surface_variant.g * 18) // 100 -%}
+{%- set base_b = (active.surface.b * 82 + active.surface_variant.b * 18) // 100 -%}
+{%- set c_base = "#ff" ~ hx[base_r // 16] ~ hx[base_r % 16] ~ hx[base_g // 16] ~ hx[base_g % 16] ~ hx[base_b // 16] ~ hx[base_b % 16] -%}
+{%- set alt_r = (active.surface.r * 72 + active.surface_variant.r * 28) // 100 -%}
+{%- set alt_g = (active.surface.g * 72 + active.surface_variant.g * 28) // 100 -%}
+{%- set alt_b = (active.surface.b * 72 + active.surface_variant.b * 28) // 100 -%}
+{%- set c_alt = "#ff" ~ hx[alt_r // 16] ~ hx[alt_r % 16] ~ hx[alt_g // 16] ~ hx[alt_g % 16] ~ hx[alt_b // 16] ~ hx[alt_b % 16] -%}
+{%- set btn_r = (active.surface.r * 52 + active.surface_variant.r * 48) // 100 -%}
+{%- set btn_g = (active.surface.g * 52 + active.surface_variant.g * 48) // 100 -%}
+{%- set btn_b = (active.surface.b * 52 + active.surface_variant.b * 48) // 100 -%}
+{%- set c_btn = "#ff" ~ hx[btn_r // 16] ~ hx[btn_r % 16] ~ hx[btn_g // 16] ~ hx[btn_g % 16] ~ hx[btn_b // 16] ~ hx[btn_b % 16] -%}
+{%- set mid_r = (active.surface.r * 38 + active.surface_variant.r * 62) // 100 -%}
+{%- set mid_g = (active.surface.g * 38 + active.surface_variant.g * 62) // 100 -%}
+{%- set mid_b = (active.surface.b * 38 + active.surface_variant.b * 62) // 100 -%}
+{%- set c_mid = "#ff" ~ hx[mid_r // 16] ~ hx[mid_r % 16] ~ hx[mid_g // 16] ~ hx[mid_g % 16] ~ hx[mid_b // 16] ~ hx[mid_b % 16] -%}
+{%- set lgt_r = (active.surface.r * 20 + active.surface_variant.r * 80) // 100 -%}
+{%- set lgt_g = (active.surface.g * 20 + active.surface_variant.g * 80) // 100 -%}
+{%- set lgt_b = (active.surface.b * 20 + active.surface_variant.b * 80) // 100 -%}
+{%- set c_light = "#ff" ~ hx[lgt_r // 16] ~ hx[lgt_r % 16] ~ hx[lgt_g // 16] ~ hx[lgt_g % 16] ~ hx[lgt_b // 16] ~ hx[lgt_b % 16] %}
+
+[ColorScheme]
+active_colors=#ff{{ active.on_background.strip }}, {{ c_btn }}, {{ c_light }}, {{ c_mid }}, #ff{{ active.background.strip }}, {{ c_mid }}, #ff{{ active.on_surface.strip }}, #ff{{ active.on_background.strip }}, #ff{{ active.on_surface.strip }}, {{ c_base }}, #ff{{ active.background.strip }}, #ff{{ terminal.color0.strip }}, #ff{{ active.primary_container.strip }}, #ff{{ active.on_primary_container.strip }}, #ff{{ active.primary.strip }}, #ff{{ active.tertiary.strip }}, {{ c_alt }}, {{ c_base }}, {{ c_btn }}, #ff{{ active.on_surface.strip }}, #80{{ active.on_surface.strip }}, #ff{{ active.primary.strip }}
+inactive_colors=#ff{{ active.on_background.strip }}, {{ c_btn }}, {{ c_light }}, {{ c_mid }}, #ff{{ active.background.strip }}, {{ c_mid }}, #ff{{ active.on_surface.strip }}, #ff{{ active.on_background.strip }}, #ff{{ active.on_surface.strip }}, {{ c_base }}, #ff{{ active.background.strip }}, #ff{{ terminal.color0.strip }}, #ff{{ active.surface_variant.strip }}, #ff{{ active.on_surface_variant.strip }}, #ff{{ active.primary.strip }}, #ff{{ active.tertiary.strip }}, {{ c_alt }}, {{ c_base }}, {{ c_btn }}, #ff{{ active.on_surface.strip }}, #80{{ active.on_surface.strip }}, #ff{{ active.primary.strip }}
+disabled_colors=#ff{{ active.outline.strip }}, {{ c_btn }}, {{ c_light }}, {{ c_mid }}, #ff{{ active.background.strip }}, {{ c_mid }}, #ff{{ active.outline.strip }}, #ff{{ active.outline.strip }}, #ff{{ active.outline.strip }}, {{ c_base }}, #ff{{ active.background.strip }}, #ff{{ terminal.color0.strip }}, #ff{{ active.surface_variant.strip }}, #ff{{ active.outline.strip }}, #ff{{ active.outline.strip }}, #ff{{ active.outline.strip }}, {{ c_alt }}, {{ c_base }}, {{ c_btn }}, #ff{{ active.on_surface_variant.strip }}, #60{{ active.on_surface.strip }}, #ff{{ active.outline.strip }}

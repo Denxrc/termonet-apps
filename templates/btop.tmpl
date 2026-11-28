@@ -1,0 +1,77 @@
+# ==============================================================================
+# Termonet btop Material You Theme
+# Generated automatically by Termonet
+# termonet-version: 2
+# ==============================================================================
+
+# Leave empty to inherit terminal background (preserves transparency/blur)
+theme[main_bg]=""
+
+# Main text and box titles
+theme[main_fg]="{{ active.on_surface.hex }}"
+theme[title]="{{ active.on_surface.hex }}"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="{{ active.primary.hex }}"
+
+# Selected process item
+theme[selected_bg]="{{ active.primary_container.hex }}"
+theme[selected_fg]="{{ active.on_primary_container.hex }}"
+
+# Inactive text, graph labels, meters, and misc process info
+theme[inactive_fg]="{{ terminal.color8.hex }}"
+theme[graph_text]="{{ active.secondary.hex }}"
+theme[meter_bg]="{{ active.surface_variant.hex }}"
+theme[proc_misc]="{{ active.tertiary.hex }}"
+
+# Uniform box outlines and softer internal dividers
+theme[cpu_box]="{{ active.outline.hex }}"
+theme[mem_box]="{{ active.outline.hex }}"
+theme[net_box]="{{ active.outline.hex }}"
+theme[proc_box]="{{ active.outline.hex }}"
+theme[div_line]="{{ active.surface_variant.hex }}"
+
+# Temperature graph gradient (cool -> warm -> hot)
+theme[temp_start]="{{ active.secondary.hex }}"
+theme[temp_mid]="{{ active.tertiary.hex }}"
+theme[temp_end]="{{ active.error.hex }}"
+
+# CPU graph gradient (low -> mid -> spike)
+theme[cpu_start]="{{ active.primary.hex }}"
+theme[cpu_mid]="{{ active.tertiary.hex }}"
+theme[cpu_end]="{{ active.error.hex }}"
+
+# Mem/Disk free meter gradient
+theme[free_start]="{{ active.secondary.hex }}"
+theme[free_mid]="{{ terminal.color10.hex }}"
+theme[free_end]="{{ active.primary.hex }}"
+
+# Mem/Disk cached meter gradient
+theme[cached_start]="{{ active.tertiary.hex }}"
+theme[cached_mid]="{{ terminal.color12.hex }}"
+theme[cached_end]="{{ active.secondary.hex }}"
+
+# Mem/Disk available meter gradient
+theme[available_start]="{{ active.primary.hex }}"
+theme[available_mid]="{{ active.secondary.hex }}"
+theme[available_end]="{{ terminal.color10.hex }}"
+
+# Mem/Disk used meter gradient (low -> elevated -> critical)
+theme[used_start]="{{ active.primary.hex }}"
+theme[used_mid]="{{ active.tertiary.hex }}"
+theme[used_end]="{{ active.error.hex }}"
+
+# Network download graph gradient
+theme[download_start]="{{ active.primary.hex }}"
+theme[download_mid]="{{ active.secondary.hex }}"
+theme[download_end]="{{ active.tertiary.hex }}"
+
+# Network upload graph gradient
+theme[upload_start]="{{ active.tertiary.hex }}"
+theme[upload_mid]="{{ active.primary.hex }}"
+theme[upload_end]="{{ active.error.hex }}"
+
+# Process box gradient
+theme[process_start]="{{ active.primary.hex }}"
+theme[process_mid]="{{ active.tertiary.hex }}"
+theme[process_end]="{{ active.error.hex }}"

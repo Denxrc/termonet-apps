@@ -1,0 +1,83 @@
+/* ==============================================================================
+ * Termonet GTK 3 Material You Color Scheme (adw-gtk3 / Libadwaita compatible)
+ * Generated automatically by Termonet
+ * termonet-version: 2
+ * ============================================================================== */
+
+@define-color accent_color {{ active.primary.hex }};
+@define-color accent_bg_color {{ active.primary.hex }};
+@define-color accent_fg_color {{ active.on_primary.hex }};
+
+@define-color destructive_color {{ active.error.hex }};
+@define-color destructive_bg_color {{ active.error.hex }};
+@define-color destructive_fg_color {{ active.on_error.hex }};
+
+@define-color success_color {{ terminal.color2.hex }};
+@define-color success_bg_color {{ terminal.color2.hex }};
+@define-color success_fg_color {{ active.on_primary.hex }};
+
+@define-color warning_color {{ terminal.color3.hex }};
+@define-color warning_bg_color {{ terminal.color3.hex }};
+@define-color warning_fg_color {{ active.on_primary.hex }};
+
+@define-color error_color {{ active.error.hex }};
+@define-color error_bg_color {{ active.error.hex }};
+@define-color error_fg_color {{ active.on_error.hex }};
+
+@define-color window_bg_color {{ active.background.hex }};
+@define-color window_fg_color {{ active.on_background.hex }};
+
+@define-color view_bg_color {{ active.surface.hex }};
+@define-color view_fg_color {{ active.on_surface.hex }};
+
+@define-color headerbar_bg_color mix(@window_bg_color, {{ active.surface_variant.hex }}, 0.14);
+@define-color headerbar_fg_color {{ active.on_surface.hex }};
+@define-color headerbar_border_color mix(@window_bg_color, @window_fg_color, 0.12);
+@define-color headerbar_backdrop_color @window_bg_color;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color card_bg_color mix(@window_bg_color, @window_fg_color, 0.05);
+@define-color card_fg_color @window_fg_color;
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color dialog_bg_color mix(@window_bg_color, @window_fg_color, 0.06);
+@define-color dialog_fg_color @window_fg_color;
+
+@define-color popover_bg_color mix(@window_bg_color, @window_fg_color, 0.08);
+@define-color popover_fg_color @window_fg_color;
+@define-color popover_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color sidebar_bg_color mix(@window_bg_color, {{ active.surface_variant.hex }}, 0.18);
+@define-color sidebar_fg_color @window_fg_color;
+@define-color sidebar_backdrop_color @window_bg_color;
+@define-color sidebar_border_color mix(@window_bg_color, @window_fg_color, 0.10);
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color secondary_sidebar_bg_color @sidebar_bg_color;
+@define-color secondary_sidebar_fg_color @sidebar_fg_color;
+@define-color secondary_sidebar_backdrop_color @sidebar_backdrop_color;
+@define-color secondary_sidebar_shade_color @sidebar_shade_color;
+
+@define-color thumbnail_bg_color mix(@window_bg_color, @window_fg_color, 0.08);
+@define-color thumbnail_fg_color @window_fg_color;
+@define-color shade_color rgba(0, 0, 0, 0.36);
+@define-color scrollbar_outline_color mix(@window_bg_color, @window_fg_color, 0.16);
+
+/* Classic GTK 3 fallback tokens */
+@define-color theme_fg_color @window_fg_color;
+@define-color theme_text_color @view_fg_color;
+@define-color theme_bg_color @window_bg_color;
+@define-color theme_base_color @view_bg_color;
+@define-color theme_selected_bg_color @accent_bg_color;
+@define-color theme_selected_fg_color @accent_fg_color;
+@define-color insensitive_bg_color @window_bg_color;
+@define-color insensitive_fg_color {{ active.on_surface_variant.hex }};
+@define-color insensitive_base_color @view_bg_color;
+@define-color theme_unfocused_fg_color @window_fg_color;
+@define-color theme_unfocused_text_color @view_fg_color;
+@define-color theme_unfocused_bg_color @window_bg_color;
+@define-color theme_unfocused_base_color @view_bg_color;
+@define-color theme_unfocused_selected_bg_color {{ active.primary_container.hex }};
+@define-color theme_unfocused_selected_fg_color {{ active.on_primary_container.hex }};
+@define-color borders mix(@window_bg_color, @window_fg_color, 0.14);
+@define-color unfocused_borders mix(@window_bg_color, @window_fg_color, 0.08);

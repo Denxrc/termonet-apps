@@ -1,0 +1,8 @@
+version = 2
+name = "GTK 3"
+template = "gtk-3.tmpl"
+output_path = "~/.config/gtk-3.0/colors.css"
+target_config = "~/.config/gtk-3.0/gtk.css"
+import_line = "@import 'colors.css';"
+import_position = "top"
+comment_style = "blockcss"

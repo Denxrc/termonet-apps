@@ -1,0 +1,9 @@
+version = 2
+name = "btop"
+template = "btop.tmpl"
+output_path = "~/.config/btop/themes/termonet.theme"
+target_config = "~/.config/btop/btop.conf"
+import_line = "color_theme = \"termonet\""
+import_position = "bottom"
+comment_style = "hash"
+reload_cmd = "killall -SIGUSR2 btop"
