@@ -26,26 +26,53 @@
 
 ## ▸ Поддерживаемые программы
 
+### Wayland-окружение
+
 | ID | Программа | Категория | Файл палитры | Целевой конфиг |
 | :--- | :--- | :--- | :--- | :--- |
-| `btop` | btop | `other` | `~/.config/btop/themes/termonet.theme` | `~/.config/btop/btop.conf` |
-| `gtk-3` | GTK 3 | `gtk` | `~/.config/gtk-3.0/colors.css` | `~/.config/gtk-3.0/gtk.css`, `settings.ini` |
-| `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css`, `settings.ini` |
 | `hyprland` | Hyprland Lua | `compositor` | `~/.config/hypr/colors.lua` | `~/.config/hypr/hyprland.lua` |
 | `hyprland-conf` | Hyprland Conf | `compositor` | `~/.config/hypr/colors-termonet.conf` | `~/.config/hypr/hyprland.conf` |
-| `kde-colors` | KDE Colors | `other` | `~/.local/share/color-schemes/Termonet.colors` | `~/.config/kdeglobals` |
-| `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
-| `kvantum` | Kvantum | `other` | `~/.config/Kvantum/termonet/termonet.kvconfig`, `termonet.svg` | `~/.config/Kvantum/kvantum.kvconfig` |
-| `mako` | Mako | `notification` | `~/.config/mako/colors-termonet` | `~/.config/mako/config` |
-| `micro` | Micro | `editor` | `~/.config/micro/colorschemes/termonet.micro` | `—` |
 | `niri` | Niri | `compositor` | `~/.config/niri/colors.kdl` | `~/.config/niri/config.kdl` |
-| `obs-studio` | OBS Studio | `other` | `~/.config/obs-studio/themes/termonet.ovt` | `—` |
-| `qt6ct` | Qt6ct | `other` | `~/.config/qt6ct/colors/termonet.conf` | `—` |
+| `waybar` | Waybar | `bar` | `~/.config/waybar/colors.css` | `~/.config/waybar/style.css` |
 | `rofi` | Rofi | `launcher` | `~/.config/rofi/colors.rasi` | `~/.config/rofi/config.rasi` |
+| `mako` | Mako | `notification` | `~/.config/mako/colors-termonet` | `~/.config/mako/config` |
+
+### Терминалы и TUI
+
+| ID | Программа | Категория | Файл палитры | Целевой конфиг |
+| :--- | :--- | :--- | :--- | :--- |
+| `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
+| `btop` | btop | `tui` | `~/.config/btop/themes/termonet.theme` | `~/.config/btop/btop.conf` |
+| `yazi` | Yazi | `tui` | `~/.config/yazi/flavors/termonet.yazi/flavor.toml` | `—` |
+
+### Редакторы
+
+| ID | Программа | Категория | Файл палитры | Целевой конфиг |
+| :--- | :--- | :--- | :--- | :--- |
+| `micro` | Micro | `editor` | `~/.config/micro/colorschemes/termonet.micro` | `—` |
 | `vscode` | VS Code | `editor` | `—` | `~/.config/Code/User/settings.json` |
 | `vscodium` | VSCodium | `editor` | `—` | `~/.config/VSCodium/User/settings.json` |
-| `waybar` | Waybar | `bar` | `~/.config/waybar/colors.css` | `~/.config/waybar/style.css` |
-| `yazi` | Yazi | `other` | `~/.config/yazi/flavors/termonet.yazi/flavor.toml` | `—` |
+
+### GTK
+
+| ID | Программа | Категория | Файл палитры | Целевой конфиг |
+| :--- | :--- | :--- | :--- | :--- |
+| `gtk-3` | GTK 3 | `gtk` | `~/.config/gtk-3.0/colors.css` | `~/.config/gtk-3.0/gtk.css`, `settings.ini` |
+| `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css`, `settings.ini` |
+
+### Qt и KDE
+
+| ID | Программа | Категория | Файл палитры | Целевой конфиг |
+| :--- | :--- | :--- | :--- | :--- |
+| `kde-colors` | KDE Colors | `qt` | `~/.local/share/color-schemes/Termonet.colors` | `~/.config/kdeglobals` |
+| `kvantum` | Kvantum | `qt` | `~/.config/Kvantum/termonet/termonet.kvconfig`, `termonet.svg` | `~/.config/Kvantum/kvantum.kvconfig` |
+| `qt6ct` | Qt6ct | `qt` | `~/.config/qt6ct/colors/termonet.conf` | `—` |
+
+### Медиа
+
+| ID | Программа | Категория | Файл палитры | Целевой конфиг |
+| :--- | :--- | :--- | :--- | :--- |
+| `obs-studio` | OBS Studio | `media` | `~/.config/obs-studio/themes/termonet.ovt` | `—` |
 
 > [!NOTE]
 > **GTK 3 и GTK 4 (`gtk-3`, `gtk-4`):** В Termonet `v2.0.0+` оба правила автоматически создают и недеструктивно патчат `~/.config/gtk-3.0/settings.ini` (`gtk-theme-name` и `gtk-application-prefer-dark-theme`) и `~/.config/gtk-4.0/settings.ini` (`gtk-application-prefer-dark-theme`) при применении и переключении тёмной/светлой темы, сохраняя ваши шрифты, иконки и комментарии. Чтобы GTK 3 подхватывал CSS-переменные Material You (`@window_bg_color`, `@accent_bg_color` и др.), в системе по-прежнему должен быть установлен пакет темы `adw-gtk3` (в сессиях GNOME `gsettings` может перекрывать `settings.ini`).

@@ -20,7 +20,21 @@ from rule_validator import ValidatedRule, validate_rule  # noqa: E402
 LOGGER = logging.getLogger("generate_registry")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-CATEGORIES = frozenset({"terminal", "bar", "launcher", "compositor", "notification", "gtk", "editor", "other"})
+CATEGORY_ORDER: tuple[str, ...] = (
+    "compositor",
+    "bar",
+    "launcher",
+    "notification",
+    "terminal",
+    "tui",
+    "editor",
+    "gtk",
+    "qt",
+    "media",
+    "other",
+)
+CATEGORIES: frozenset[str] = frozenset(CATEGORY_ORDER)
+_CATEGORY_RANK: dict[str, int] = {name: idx for idx, name in enumerate(CATEGORY_ORDER)}
 SCHEMA_VERSION = 2
 MIN_TERMONET_VERSION = "2.0.0"
 MINIJINJA_FILTERS = ("hex", "strip", "stripped", "rgb", "hypr_rgb", "hypr_rgba")
@@ -165,7 +179,7 @@ def build_registry(repo_root: Path) -> tuple[str, int, list[tuple[str, str]]]:
     if not rules_dir.is_dir() or not templates_dir.is_dir():
         raise FileNotFoundError(f"Missing rules/ or templates/ under {repo_root}")
 
-    rule_files = sorted(rules_dir.glob("*.toml"))
+    rule_files = sorted(rules_dir.glob("*.toml"), key=lambda path: path.stem)
     if not rule_files:
         raise ValueError(f"No .toml rules found in {rules_dir}")
 
@@ -173,6 +187,7 @@ def build_registry(repo_root: Path) -> tuple[str, int, list[tuple[str, str]]]:
     min_required = parse_semver(MIN_TERMONET_VERSION)
     owned_templates: dict[str, str] = {}
     jinja_snippets: list[tuple[str, str]] = []
+    formatted_entries: list[tuple[tuple[int, str], list[str]]] = []
 
     lines = [
         "# Termonet Official Apps Registry Index",
@@ -225,11 +240,17 @@ def build_registry(repo_root: Path) -> tuple[str, int, list[tuple[str, str]]]:
             jinja_snippets.append((f"templates/{extra_name}", content))
 
         jinja_snippets.extend(validated.jinja_snippets)
-        lines.extend(_format_program_entry(validated, meta, rule_path, primary_info, extra_infos))
+        sort_key = (_CATEGORY_RANK[meta["category"]], prog_id)
+        formatted_entries.append(
+            (sort_key, _format_program_entry(validated, meta, rule_path, primary_info, extra_infos))
+        )
 
     for tmpl_path in sorted(templates_dir.glob("*.tmpl")):
         if tmpl_path.name not in owned_templates:
             raise ValueError(f"Orphan template file not referenced by any rule: templates/{tmpl_path.name}")
+
+    for _sort_key, entry_lines in sorted(formatted_entries, key=lambda item: item[0]):
+        lines.extend(entry_lines)
 
     return "\n".join(lines), len(rule_files), jinja_snippets
 

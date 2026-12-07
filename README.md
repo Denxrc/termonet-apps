@@ -26,26 +26,53 @@
 
 ## ▸ Supported Applications
 
+### Wayland Desktop
+
 | ID | Program | Category | Output Path | Target Config |
 | :--- | :--- | :--- | :--- | :--- |
-| `btop` | btop | `other` | `~/.config/btop/themes/termonet.theme` | `~/.config/btop/btop.conf` |
-| `gtk-3` | GTK 3 | `gtk` | `~/.config/gtk-3.0/colors.css` | `~/.config/gtk-3.0/gtk.css`, `settings.ini` |
-| `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css`, `settings.ini` |
 | `hyprland` | Hyprland Lua | `compositor` | `~/.config/hypr/colors.lua` | `~/.config/hypr/hyprland.lua` |
 | `hyprland-conf` | Hyprland Conf | `compositor` | `~/.config/hypr/colors-termonet.conf` | `~/.config/hypr/hyprland.conf` |
-| `kde-colors` | KDE Colors | `other` | `~/.local/share/color-schemes/Termonet.colors` | `~/.config/kdeglobals` |
-| `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
-| `kvantum` | Kvantum | `other` | `~/.config/Kvantum/termonet/termonet.kvconfig`, `termonet.svg` | `~/.config/Kvantum/kvantum.kvconfig` |
-| `mako` | Mako | `notification` | `~/.config/mako/colors-termonet` | `~/.config/mako/config` |
-| `micro` | Micro | `editor` | `~/.config/micro/colorschemes/termonet.micro` | `—` |
 | `niri` | Niri | `compositor` | `~/.config/niri/colors.kdl` | `~/.config/niri/config.kdl` |
-| `obs-studio` | OBS Studio | `other` | `~/.config/obs-studio/themes/termonet.ovt` | `—` |
-| `qt6ct` | Qt6ct | `other` | `~/.config/qt6ct/colors/termonet.conf` | `—` |
+| `waybar` | Waybar | `bar` | `~/.config/waybar/colors.css` | `~/.config/waybar/style.css` |
 | `rofi` | Rofi | `launcher` | `~/.config/rofi/colors.rasi` | `~/.config/rofi/config.rasi` |
+| `mako` | Mako | `notification` | `~/.config/mako/colors-termonet` | `~/.config/mako/config` |
+
+### Terminals & TUI
+
+| ID | Program | Category | Output Path | Target Config |
+| :--- | :--- | :--- | :--- | :--- |
+| `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
+| `btop` | btop | `tui` | `~/.config/btop/themes/termonet.theme` | `~/.config/btop/btop.conf` |
+| `yazi` | Yazi | `tui` | `~/.config/yazi/flavors/termonet.yazi/flavor.toml` | `—` |
+
+### Editors
+
+| ID | Program | Category | Output Path | Target Config |
+| :--- | :--- | :--- | :--- | :--- |
+| `micro` | Micro | `editor` | `~/.config/micro/colorschemes/termonet.micro` | `—` |
 | `vscode` | VS Code | `editor` | `—` | `~/.config/Code/User/settings.json` |
 | `vscodium` | VSCodium | `editor` | `—` | `~/.config/VSCodium/User/settings.json` |
-| `waybar` | Waybar | `bar` | `~/.config/waybar/colors.css` | `~/.config/waybar/style.css` |
-| `yazi` | Yazi | `other` | `~/.config/yazi/flavors/termonet.yazi/flavor.toml` | `—` |
+
+### GTK
+
+| ID | Program | Category | Output Path | Target Config |
+| :--- | :--- | :--- | :--- | :--- |
+| `gtk-3` | GTK 3 | `gtk` | `~/.config/gtk-3.0/colors.css` | `~/.config/gtk-3.0/gtk.css`, `settings.ini` |
+| `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css`, `settings.ini` |
+
+### Qt & KDE
+
+| ID | Program | Category | Output Path | Target Config |
+| :--- | :--- | :--- | :--- | :--- |
+| `kde-colors` | KDE Colors | `qt` | `~/.local/share/color-schemes/Termonet.colors` | `~/.config/kdeglobals` |
+| `kvantum` | Kvantum | `qt` | `~/.config/Kvantum/termonet/termonet.kvconfig`, `termonet.svg` | `~/.config/Kvantum/kvantum.kvconfig` |
+| `qt6ct` | Qt6ct | `qt` | `~/.config/qt6ct/colors/termonet.conf` | `—` |
+
+### Media
+
+| ID | Program | Category | Output Path | Target Config |
+| :--- | :--- | :--- | :--- | :--- |
+| `obs-studio` | OBS Studio | `media` | `~/.config/obs-studio/themes/termonet.ovt` | `—` |
 
 > [!NOTE]
 > **GTK 3 & GTK 4 (`gtk-3`, `gtk-4`):** In Termonet `v2.0.0+`, both rules automatically create and non-destructively patch `~/.config/gtk-3.0/settings.ini` (`gtk-theme-name` and `gtk-application-prefer-dark-theme`) and `~/.config/gtk-4.0/settings.ini` (`gtk-application-prefer-dark-theme`) whenever you apply or toggle dark/light themes, preserving your existing fonts, icons, and comments. For GTK 3 to read Material You CSS variables (`@window_bg_color`, `@accent_bg_color`, etc.), the `adw-gtk3` theme package still needs to be installed on your system (under GNOME sessions, `gsettings` may override `settings.ini`).

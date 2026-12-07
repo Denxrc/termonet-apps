@@ -293,6 +293,64 @@ class GenerateRegistryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "2.0.0"):
                 build_registry(root)
 
+    def test_sorts_programs_by_category_order_then_id(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entries = [
+                ("obs-studio", "OBS Studio", "media"),
+                ("kvantum", "Kvantum", "qt"),
+                ("btop", "btop", "tui"),
+                ("custom", "Custom", "other"),
+                ("hyprland-conf", "Hyprland Conf", "compositor"),
+                ("hyprland", "Hyprland Lua", "compositor"),
+            ]
+            rules: dict[str, str] = {}
+            templates: dict[str, str] = {}
+            meta_blocks: list[str] = ["schema_version = 2", ""]
+            for prog_id, name, category in entries:
+                rules[f"{prog_id}.toml"] = (
+                    f'version = 1\nname = "{name}"\n'
+                    f'template = "{prog_id}.tmpl"\n'
+                    f'output_path = "~/.config/{prog_id}/colors.conf"\n'
+                )
+                templates[f"{prog_id}.tmpl"] = "# termonet-version: 1\n"
+                meta_blocks.append(
+                    f'[[programs]]\nid = "{prog_id}"\nname = "{name}"\ncategory = "{category}"\n'
+                )
+            _write_repo_files(
+                root,
+                rules=rules,
+                templates=templates,
+                registry_toml="\n".join(meta_blocks),
+            )
+            rendered, count, _ = build_registry(root)
+            self.assertEqual(count, 6)
+            parsed = tomllib.loads(rendered)
+            self.assertEqual(
+                [prog["id"] for prog in parsed["programs"]],
+                ["hyprland", "hyprland-conf", "btop", "kvantum", "obs-studio", "custom"],
+            )
+
+    def test_rejects_unsupported_category(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_repo_files(
+                root,
+                rules={
+                    "app.toml": (
+                        'version = 1\nname = "App"\n'
+                        'template = "app.tmpl"\noutput_path = "~/.config/app/colors.conf"\n'
+                    )
+                },
+                templates={"app.tmpl": "# termonet-version: 1\n"},
+                registry_toml=(
+                    'schema_version = 2\n\n'
+                    '[[programs]]\nid = "app"\nname = "App"\ncategory = "unknown-category"\n'
+                ),
+            )
+            with self.assertRaisesRegex(ValueError, "unsupported category"):
+                build_registry(root)
+
 
 if __name__ == "__main__":
     unittest.main()
