@@ -204,6 +204,28 @@ rule_sha256 = "9a1c2fc8a19e81d32374e3bdd29e5eaecbb28eacff856e17f0f1ec8a43b1441f"
 template_sha256 = "c68e586b3fb129c5dea9d5b0beb23f5a940c661b8e45392ce966d5e684b91238"
 
 [[programs]]
+id = "vscode"
+name = "VS Code"
+category = "editor"
+description = "VS Code Material You UI & integrated terminal theme via JSONC settings.json patch"
+description_ru = "Тема интерфейса Material You и встроенного терминала для VS Code через JSONC-патч settings.json"
+rule = "rules/vscode.toml"
+rule_version = 1
+min_termonet_version = "2.0.0"
+rule_sha256 = "1cd1b64be32fb5ee4ce7ff9c331b9227347aa6075af7ed5bc08464929db80bcc"
+
+[[programs]]
+id = "vscodium"
+name = "VSCodium"
+category = "editor"
+description = "VSCodium Material You UI & integrated terminal theme via JSONC settings.json patch"
+description_ru = "Тема интерфейса Material You и встроенного терминала для VSCodium через JSONC-патч settings.json"
+rule = "rules/vscodium.toml"
+rule_version = 1
+min_termonet_version = "2.0.0"
+rule_sha256 = "1be490bf4c4bae2be323d7d134f26c0366b246df891133c43a47174061f2d768"
+
+[[programs]]
 id = "waybar"
 name = "Waybar"
 category = "bar"

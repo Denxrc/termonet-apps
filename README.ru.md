@@ -42,6 +42,8 @@
 | `obs-studio` | OBS Studio | `other` | `~/.config/obs-studio/themes/termonet.ovt` | `—` |
 | `qt6ct` | Qt6ct | `other` | `~/.config/qt6ct/colors/termonet.conf` | `—` |
 | `rofi` | Rofi | `launcher` | `~/.config/rofi/colors.rasi` | `~/.config/rofi/config.rasi` |
+| `vscode` | VS Code | `editor` | `—` | `~/.config/Code/User/settings.json` |
+| `vscodium` | VSCodium | `editor` | `—` | `~/.config/VSCodium/User/settings.json` |
 | `waybar` | Waybar | `bar` | `~/.config/waybar/colors.css` | `~/.config/waybar/style.css` |
 | `yazi` | Yazi | `other` | `~/.config/yazi/flavors/termonet.yazi/flavor.toml` | `—` |
 
