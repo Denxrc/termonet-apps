@@ -8,7 +8,8 @@ on:
     paths:
       - "rules/**"
       - "templates/**"
-      - "scripts/generate_registry.py"
+      - "scripts/**"
+      - "tests/**"
       - ".github/workflows/validate.yml"
   pull_request:
   workflow_dispatch:
@@ -29,30 +30,21 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Check MiniJinja template syntax
+      - name: Run registry validator unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Install MiniJinja validator dependency
         run: |
           python3 -m venv .ci-venv
           .ci-venv/bin/pip install --no-cache-dir minijinja
-          .ci-venv/bin/python - <<'PY'
-          import pathlib
-          import minijinja
 
-          env = minijinja.Environment()
-          for filter_name in ("hex", "strip", "stripped", "rgb", "hypr_rgb", "hypr_rgba"):
-              env.add_filter(filter_name, lambda v, *a: str(v))
-
-          for tmpl_path in sorted(pathlib.Path("templates").glob("*.tmpl")):
-              env.add_template(tmpl_path.name, tmpl_path.read_text(encoding="utf-8"))
-              print(f"OK: {tmpl_path}")
-          PY
-
-      - name: Validate rules and templates (PR)
+      - name: Validate rules, templates, and MiniJinja syntax (PR)
         if: github.event_name == 'pull_request'
-        run: python3 scripts/generate_registry.py --validate-only
+        run: .ci-venv/bin/python scripts/generate_registry.py --check-jinja --validate-only
 
-      - name: Regenerate registry.toml (push / manual)
+      - name: Validate MiniJinja syntax and regenerate registry.toml (push / manual)
         if: github.event_name != 'pull_request'
-        run: python3 scripts/generate_registry.py
+        run: .ci-venv/bin/python scripts/generate_registry.py --check-jinja
 
       - name: Commit updated registry.toml if changed
         if: github.event_name != 'pull_request'

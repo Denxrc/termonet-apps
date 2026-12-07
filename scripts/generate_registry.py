@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate or validate registry.toml for termonet-apps."""
+"""Generate or validate Registry v2 (schema_version = 2) registry.toml for termonet-apps."""
 
 from __future__ import annotations
 
@@ -11,15 +11,32 @@ import sys
 import tomllib
 from pathlib import Path
 
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+
+from rule_validator import ValidatedRule, validate_rule  # noqa: E402
+
 LOGGER = logging.getLogger("generate_registry")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
-SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
-CATEGORIES = {"terminal", "bar", "launcher", "compositor", "notification", "gtk", "editor", "other"}
+SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
+CATEGORIES = frozenset({"terminal", "bar", "launcher", "compositor", "notification", "gtk", "editor", "other"})
+SCHEMA_VERSION = 2
+MIN_TERMONET_VERSION = "2.0.0"
+MINIJINJA_FILTERS = ("hex", "strip", "stripped", "rgb", "hypr_rgb", "hypr_rgba")
 
 
 def sha256_hex(path: Path) -> str:
     """Return lowercase hex SHA-256 digest of a file."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def parse_semver(ver: str) -> tuple[int, int, int]:
+    """Parse a strict `major.minor.patch` SemVer string into a 3-tuple."""
+    match = SEMVER_RE.match(ver)
+    if match is None:
+        raise ValueError(f"Invalid SemVer version {ver!r}; expected major.minor.patch")
+    return int(match.group(1)), int(match.group(2)), int(match.group(3))
 
 
 def template_version(content: str) -> int:
@@ -62,7 +79,7 @@ def load_metadata(registry_path: Path) -> dict[str, dict[str, str]]:
             "category": item.get("category", "other"),
             "description": item.get("description", ""),
             "description_ru": item.get("description_ru", ""),
-            "min_termonet_version": item.get("min_termonet_version", "1.6.0"),
+            "min_termonet_version": item.get("min_termonet_version", MIN_TERMONET_VERSION),
         }
         if not all(isinstance(v, str) for v in fields.values()):
             raise ValueError(f"{registry_path}: metadata fields for '{prog_id}' must be strings")
@@ -70,8 +87,79 @@ def load_metadata(registry_path: Path) -> dict[str, dict[str, str]]:
     return meta
 
 
-def build_registry(repo_root: Path) -> tuple[str, int]:
-    """Validate rules/templates and render canonical registry.toml content."""
+def _register_template_owner(
+    owned_templates: dict[str, str],
+    filename: str,
+    prog_id: str,
+) -> None:
+    existing_owner = owned_templates.get(filename)
+    if existing_owner is not None:
+        raise ValueError(
+            f"Template filename collision for '{filename}': claimed by both '{existing_owner}' and '{prog_id}'"
+        )
+    owned_templates[filename] = prog_id
+
+
+def _read_template_asset(
+    templates_dir: Path,
+    filename: str,
+    rule_filename: str,
+) -> tuple[str, int, str]:
+    tmpl_path = templates_dir / filename
+    if not tmpl_path.is_file():
+        raise FileNotFoundError(f"{rule_filename}: missing template {tmpl_path}")
+    content = tmpl_path.read_text(encoding="utf-8")
+    return content, template_version(content), sha256_hex(tmpl_path)
+
+
+def _format_program_entry(
+    validated: ValidatedRule,
+    meta: dict[str, str],
+    rule_path: Path,
+    primary_info: tuple[int, str] | None,
+    extra_infos: list[tuple[str, int, str]],
+) -> list[str]:
+    entry_lines = [
+        "[[programs]]",
+        f"id = {toml_str(validated.prog_id)}",
+        f"name = {toml_str(validated.name)}",
+        f"category = {toml_str(meta['category'])}",
+        f"description = {toml_str(meta['description'])}",
+        f"description_ru = {toml_str(meta['description_ru'])}",
+        f"rule = {toml_str(f'rules/{rule_path.name}')}",
+    ]
+    if validated.primary_template is not None and primary_info is not None:
+        tmpl_ver, tmpl_sha = primary_info
+        entry_lines.extend([
+            f"template = {toml_str(f'templates/{validated.primary_template}')}",
+            f"rule_version = {validated.rule_version}",
+            f"template_version = {tmpl_ver}",
+            f"min_termonet_version = {toml_str(meta['min_termonet_version'])}",
+            f"rule_sha256 = {toml_str(sha256_hex(rule_path))}",
+            f"template_sha256 = {toml_str(tmpl_sha)}",
+        ])
+    else:
+        entry_lines.extend([
+            f"rule_version = {validated.rule_version}",
+            f"min_termonet_version = {toml_str(meta['min_termonet_version'])}",
+            f"rule_sha256 = {toml_str(sha256_hex(rule_path))}",
+        ])
+
+    for extra_name, extra_ver, extra_sha in extra_infos:
+        entry_lines.extend([
+            "",
+            "[[programs.extra_templates]]",
+            f"path = {toml_str(f'templates/{extra_name}')}",
+            f"version = {extra_ver}",
+            f"sha256 = {toml_str(extra_sha)}",
+        ])
+
+    entry_lines.append("")
+    return entry_lines
+
+
+def build_registry(repo_root: Path) -> tuple[str, int, list[tuple[str, str]]]:
+    """Validate rules/templates and render canonical Registry v2 registry.toml content."""
     rules_dir = repo_root / "rules"
     templates_dir = repo_root / "templates"
     if not rules_dir.is_dir() or not templates_dir.is_dir():
@@ -82,10 +170,14 @@ def build_registry(repo_root: Path) -> tuple[str, int]:
         raise ValueError(f"No .toml rules found in {rules_dir}")
 
     existing = load_metadata(repo_root / "registry.toml")
+    min_required = parse_semver(MIN_TERMONET_VERSION)
+    owned_templates: dict[str, str] = {}
+    jinja_snippets: list[tuple[str, str]] = []
+
     lines = [
         "# Termonet Official Apps Registry Index",
         "# Generated by scripts/generate_registry.py — manual changes to hashes will be overwritten.",
-        "schema_version = 1",
+        f"schema_version = {SCHEMA_VERSION}",
         "",
     ]
 
@@ -95,67 +187,89 @@ def build_registry(repo_root: Path) -> tuple[str, int]:
             raise ValueError(f"Invalid program id '{prog_id}' ({rule_path.name})")
 
         rule = tomllib.loads(rule_path.read_text(encoding="utf-8"))
-        name = rule.get("name")
-        if not isinstance(name, str) or not name.strip():
-            raise ValueError(f"{rule_path.name}: 'name' must be a non-empty string")
-
-        rule_ver = rule.get("version", 1)
-        if isinstance(rule_ver, bool) or not isinstance(rule_ver, int) or rule_ver < 1:
-            raise ValueError(f"{rule_path.name}: invalid 'version': {rule_ver!r}")
-
-        tmpl_name = rule.get("template")
-        if tmpl_name != f"{prog_id}.tmpl":
-            raise ValueError(f"{rule_path.name}: 'template' must be '{prog_id}.tmpl', got {tmpl_name!r}")
-
-        tmpl_path = templates_dir / tmpl_name
-        if not tmpl_path.is_file():
-            raise FileNotFoundError(f"{rule_path.name}: missing template {tmpl_path}")
+        validated = validate_rule(prog_id, rule, rule_path.name)
 
         meta = existing.get(
             prog_id,
             {
                 "category": "other",
-                "description": f"{name.strip()} Material You theme integration",
-                "description_ru": f"Интеграция темы Material You для {name.strip()}",
-                "min_termonet_version": "1.6.0",
+                "description": f"{validated.name} Material You theme integration",
+                "description_ru": f"Интеграция темы Material You для {validated.name}",
+                "min_termonet_version": MIN_TERMONET_VERSION,
             },
         )
         if meta["category"] not in CATEGORIES:
             raise ValueError(f"'{prog_id}': unsupported category {meta['category']!r}")
-        if not SEMVER_RE.match(meta["min_termonet_version"]):
-            raise ValueError(f"'{prog_id}': invalid min_termonet_version {meta['min_termonet_version']!r}")
+        if parse_semver(meta["min_termonet_version"]) < min_required:
+            raise ValueError(
+                f"'{prog_id}': min_termonet_version {meta['min_termonet_version']!r} "
+                f"cannot be lower than '{MIN_TERMONET_VERSION}' under schema_version = {SCHEMA_VERSION}"
+            )
 
-        tmpl_ver = template_version(tmpl_path.read_text(encoding="utf-8"))
-        lines.extend([
-            "[[programs]]",
-            f"id = {toml_str(prog_id)}",
-            f"name = {toml_str(name.strip())}",
-            f"category = {toml_str(meta['category'])}",
-            f"description = {toml_str(meta['description'])}",
-            f"description_ru = {toml_str(meta['description_ru'])}",
-            f"rule = {toml_str(f'rules/{rule_path.name}')}",
-            f"template = {toml_str(f'templates/{tmpl_path.name}')}",
-            f"rule_version = {rule_ver}",
-            f"template_version = {tmpl_ver}",
-            f"min_termonet_version = {toml_str(meta['min_termonet_version'])}",
-            f"rule_sha256 = {toml_str(sha256_hex(rule_path))}",
-            f"template_sha256 = {toml_str(sha256_hex(tmpl_path))}",
-            "",
-        ])
+        primary_info: tuple[int, str] | None = None
+        if validated.primary_template is not None:
+            _register_template_owner(owned_templates, validated.primary_template, prog_id)
+            content, tmpl_ver, tmpl_sha = _read_template_asset(
+                templates_dir, validated.primary_template, rule_path.name
+            )
+            primary_info = (tmpl_ver, tmpl_sha)
+            jinja_snippets.append((f"templates/{validated.primary_template}", content))
 
-    return "\n".join(lines), len(rule_files)
+        extra_infos: list[tuple[str, int, str]] = []
+        for extra_name in validated.extra_templates:
+            _register_template_owner(owned_templates, extra_name, prog_id)
+            content, extra_ver, extra_sha = _read_template_asset(
+                templates_dir, extra_name, rule_path.name
+            )
+            extra_infos.append((extra_name, extra_ver, extra_sha))
+            jinja_snippets.append((f"templates/{extra_name}", content))
+
+        jinja_snippets.extend(validated.jinja_snippets)
+        lines.extend(_format_program_entry(validated, meta, rule_path, primary_info, extra_infos))
+
+    for tmpl_path in sorted(templates_dir.glob("*.tmpl")):
+        if tmpl_path.name not in owned_templates:
+            raise ValueError(f"Orphan template file not referenced by any rule: templates/{tmpl_path.name}")
+
+    return "\n".join(lines), len(rule_files), jinja_snippets
+
+
+def validate_jinja_snippets(snippets: list[tuple[str, str]]) -> int:
+    """Validate MiniJinja syntax across all template files and inline rule expressions."""
+    try:
+        import minijinja  # type: ignore[import-not-found]
+    except ImportError as err:
+        raise ValueError(
+            "minijinja Python package is required for --check-jinja"
+        ) from err
+
+    env = minijinja.Environment()
+    for filter_name in MINIJINJA_FILTERS:
+        env.add_filter(filter_name, lambda v, *_args: str(v))
+
+    for label, src in snippets:
+        try:
+            env.add_template(label, src)
+        except Exception as err:
+            raise ValueError(f"Invalid MiniJinja syntax in {label}: {err}") from err
+    return len(snippets)
 
 
 def main() -> int:
+    """CLI entry point for generating and validating Registry v2 metadata."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    parser = argparse.ArgumentParser(description="Generate or validate Termonet registry.toml")
+    parser = argparse.ArgumentParser(description="Generate or validate Termonet Registry v2 registry.toml")
     parser.add_argument("--check", action="store_true", help="Fail if registry.toml is out of date")
     parser.add_argument("--validate-only", action="store_true", help="Validate rules and templates without writing")
+    parser.add_argument("--check-jinja", action="store_true", help="Validate MiniJinja syntax in templates and rules")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     args = parser.parse_args()
 
     try:
-        rendered, count = build_registry(args.root)
+        rendered, count, snippets = build_registry(args.root)
+        if args.check_jinja:
+            checked = validate_jinja_snippets(snippets)
+            LOGGER.info("Validated %d MiniJinja template/rule snippets", checked)
         registry_path = args.root / "registry.toml"
         if args.validate_only:
             LOGGER.info("Validated %d rules and templates", count)

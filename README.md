@@ -9,7 +9,7 @@
 **Official Application Rules and Material You Templates Registry for [Termonet](https://github.com/Denxrc/termonet)**
 
 [![Validate](https://img.shields.io/github/actions/workflow/status/Denxrc/termonet-apps/validate.yml?branch=main&label=Validate&logo=githubactions&logoColor=white)](https://github.com/Denxrc/termonet-apps/actions/workflows/validate.yml)
-[![Termonet](https://img.shields.io/badge/termonet-v1.6.0%2B-blue?logo=rust&logoColor=white)](https://github.com/Denxrc/termonet)
+[![Termonet](https://img.shields.io/badge/termonet-v2.0.0%2B-blue?logo=rust&logoColor=white)](https://github.com/Denxrc/termonet)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [English](README.md) · [Русский](README.ru.md) · [Main Termonet Repo](https://github.com/Denxrc/termonet)
@@ -20,7 +20,7 @@
 
 ## ▸ Overview
 
-**termonet-apps** is the official decoupled package repository for **Termonet** (`v1.6.0+`). Instead of hardcoding application configs inside the Rust binary, Termonet fetches lightweight catalog metadata from `registry.toml` and downloads only the `.toml` rule and `.tmpl` MiniJinja template pairs you choose.
+**termonet-apps** is the official decoupled package repository for **Termonet** (`v2.0.0+`, **Registry v2** / `schema_version = 2`). Instead of hardcoding application configs inside the Rust binary, Termonet fetches lightweight catalog metadata from `registry.toml` and downloads only the `.toml` rule and `.tmpl` MiniJinja template assets you choose (including multi-file `[[files]]`, `extra_templates`, and non-destructive `[[patches]]`).
 
 ---
 
@@ -84,15 +84,18 @@ Higher `priority` values take precedence over `official` (`priority = 0`) when d
 
 ```text
 termonet-apps/
-├── registry.toml                 # Master index fetched by Termonet
+├── registry.toml                 # Master Registry v2 index (schema_version = 2) fetched by Termonet
 ├── rules/
-│   └── <id>.toml                 # ProgramRule TOML definitions
+│   └── <id>.toml                 # ProgramRule v2 TOML definitions (primary target, [[files]], [[patches]])
 ├── templates/
-│   └── <id>.tmpl                 # MiniJinja color templates
+│   └── <id>*.tmpl                # MiniJinja color templates (primary and extra_templates)
 ├── scripts/
-│   └── generate_registry.py      # Compact SHA-256 & version indexer (run automatically by CI)
+│   ├── generate_registry.py      # Registry v2 SHA-256, extra_templates & MiniJinja indexer
+│   └── rule_validator.py         # Rule v2 schema, path-safety & reload hook validator
+├── tests/
+│   └── test_generate_registry.py # Unit tests for Registry v2 generation & validation
 └── .github/workflows/
-    └── validate.yml              # CI check + auto-updates registry.toml on push to main
+    └── validate.yml              # CI tests, MiniJinja check & auto-updates registry.toml on push
 ```
 
 ---
@@ -102,19 +105,36 @@ termonet-apps/
 To add support for a new application `<id>` (must match `^[a-z0-9][a-z0-9_-]*$`):
 
 1. **Create the rule file `rules/<id>.toml`:**
+   You can define a standard primary `template` + `output_path` (where `template` MUST match `"<id>.tmpl"`), omit top-level `template`/`output_path` for pure `[[files]]` / `[[patches]]` rules, or combine both:
    ```toml
    version = 1
    name = "Foot"
-   template = "foot.tmpl"         # MUST match "<id>.tmpl"
+   template = "foot.tmpl"         # MUST match "<id>.tmpl" when primary target is used
    output_path = "~/.config/foot/colors-termonet.ini"
    target_config = "~/.config/foot/foot.ini"      # optional
    import_line = "include=~/.config/foot/colors-termonet.ini" # optional
    import_position = "bottom"     # "top" | "bottom" (optional, default: "top")
    comment_style = "hash"         # "hash" | "blockcss" | "slash" | "doubledash" (optional)
-   reload_cmd = ""                # optional shell reload command
+   reload_cmd = ""                # optional shell reload command (Red-tier commands blocked)
+
+   # Optional multi-file targets ([[files]]): external template (`extra_templates`) or inline `content`
+   # [[files]]
+   # template = "foot-extra.tmpl" # or content = "..."
+   # output_path = "~/.config/foot/extra.ini"
+   # write_mode = "overwrite"     # "overwrite" | "create_if_missing"
+   # when = "always"              # "always" | "dark" | "light"
+
+   # Optional structured patches ([[patches]]): format = "ini" | "json" | "marker_block"
+   # [[patches]]
+   # format = "ini"
+   # path = "~/.config/foot/foot.ini"
+   # section = "main"
+   # create_if_missing = false
+   # [patches.set]
+   # key = "{% if is_dark %}dark-val{% else %}light-val{% endif %}"
    ```
 
-2. **Create the MiniJinja template `templates/<id>.tmpl`:**
+2. **Create MiniJinja template(s) `templates/<id>.tmpl` (and any `extra_templates` referenced in `[[files]]`/`[[patches]]`):**
    Include `# termonet-version: 1` (or matching comment style) in the first 10 lines:
    ```ini
    # termonet-version: 1
@@ -133,6 +153,7 @@ To add support for a new application `<id>` (must match `^[a-z0-9][a-z0-9_-]*$`)
      `primary`, `on_primary`, `primary_container`, `on_primary_container`, `secondary`, `on_secondary`, `secondary_container`, `on_secondary_container`, `tertiary`, `on_tertiary`, `error`, `on_error`, `surface`, `on_surface`, `surface_variant`, `on_surface_variant`, `background`, `on_background`, `outline`.
    - **Terminal ANSI (`terminal.*`, `terminal_dark.*`, `terminal_light.*`)**:
      `color0`..`color15`, `background`, `foreground`, `cursor`.
+   - **Theme mode context**: `is_dark` (`true` / `false`) and `mode` (`"dark"` | `"light"`).
    - **Root field**: `seed_color`.
    - **Color properties & filters**:
      `.hex` (`#adc6ff`), `.strip` (`adc6ff`), `.rgb` (`173, 198, 255`), `.r`/`.g`/`.b`, `| hex`, `| strip`, `| stripped`, `| rgb`, `| hypr_rgb`, `| hypr_rgba("ee")`.
@@ -140,12 +161,13 @@ To add support for a new application `<id>` (must match `^[a-z0-9][a-z0-9_-]*$`)
    </details>
 
 3. **Commit & push (or open a Pull Request) — no manual hash step required!**
-   - **On Pull Requests:** GitHub Actions validates `rules/*.toml`, checks MiniJinja syntax in `templates/*.tmpl` (`--validate-only`), and does not require updating `registry.toml` manually.
-   - **On push / merge to `main`:** GitHub Actions automatically runs `scripts/generate_registry.py`, recomputes `rule_sha256` / `template_sha256` and versions, and commits `registry.toml` back with `[skip ci]`.
-   - **Local / Metadata Updates:** If you want to customize `category`, `description`, `description_ru`, or `min_termonet_version` in `registry.toml`, edit those fields directly in `registry.toml` (existing metadata is preserved on future runs), or run locally:
+   - **On Pull Requests:** GitHub Actions runs `unittest`, validates `rules/*.toml` (Registry v2 schema, path safety, reload hooks), checks MiniJinja syntax across `templates/*.tmpl` and inline rule expressions (`--check-jinja --validate-only`), and does not require updating `registry.toml` manually.
+   - **On push / merge to `main`:** GitHub Actions runs unit tests, validates MiniJinja syntax (`--check-jinja`), recomputes `rule_sha256` / `template_sha256` / `extra_templates` and versions in `registry.toml`, and commits `registry.toml` back with `[skip ci]`.
+   - **Local / Metadata Updates:** If you want to customize `category`, `description`, `description_ru`, or `min_termonet_version` (`>= 2.0.0`) in `registry.toml`, edit those fields directly in `registry.toml` (existing metadata is preserved on future runs), and verify locally:
      ```bash
-     python3 scripts/generate_registry.py          # Update registry.toml locally
-     python3 scripts/generate_registry.py --check  # Verify registry.toml is up to date
+     python3 -m unittest discover -s tests -v         # Run validator & generator unit tests
+     python3 scripts/generate_registry.py             # Update registry.toml locally
+     python3 scripts/generate_registry.py --check     # Verify registry.toml is up to date
      ```
 
    > **Note for Custom Forks:** If you fork this repository to host your own registry, make sure **Settings → Actions → General → Workflow permissions** is set to **Read and write permissions** so CI can auto-commit `registry.toml`.

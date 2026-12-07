@@ -9,7 +9,7 @@
 **Официальный репозиторий правил и шаблонов Material You для [Termonet](https://github.com/Denxrc/termonet)**
 
 [![Validate](https://img.shields.io/github/actions/workflow/status/Denxrc/termonet-apps/validate.yml?branch=main&label=Validate&logo=githubactions&logoColor=white)](https://github.com/Denxrc/termonet-apps/actions/workflows/validate.yml)
-[![Termonet](https://img.shields.io/badge/termonet-v1.6.0%2B-blue?logo=rust&logoColor=white)](https://github.com/Denxrc/termonet)
+[![Termonet](https://img.shields.io/badge/termonet-v2.0.0%2B-blue?logo=rust&logoColor=white)](https://github.com/Denxrc/termonet)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [English](README.md) · [Русский](README.ru.md) · [Основной репозиторий Termonet](https://github.com/Denxrc/termonet)
@@ -20,7 +20,7 @@
 
 ## ▸ Обзор
 
-**termonet-apps** — официальный отдельный репозиторий шаблонов для **Termonet** (`v1.6.0+`). Вместо вшивания конфигов внутрь бинарника Termonet загружает лёгкий каталог `registry.toml` и скачивает только те пары `.toml` правил и `.tmpl` шаблонов MiniJinja, которые выбрал пользователь.
+**termonet-apps** — официальный отдельный репозиторий шаблонов для **Termonet** (`v2.0.0+`, **Registry v2** / `schema_version = 2`). Вместо вшивания конфигов внутрь бинарника Termonet загружает лёгкий каталог `registry.toml` и скачивает только выбранные пользователем `.toml` правила и `.tmpl` шаблоны MiniJinja (включая мультифайловые `[[files]]`, `extra_templates` и недеструктивные `[[patches]]`).
 
 ---
 
@@ -84,15 +84,18 @@ enabled = true
 
 ```text
 termonet-apps/
-├── registry.toml                 # Главный индекс, который скачивает Termonet
+├── registry.toml                 # Главный индекс Registry v2 (schema_version = 2) для Termonet
 ├── rules/
-│   └── <id>.toml                 # Описания правил ProgramRule (TOML)
+│   └── <id>.toml                 # Описания правил ProgramRule v2 (основной вывод, [[files]], [[patches]])
 ├── templates/
-│   └── <id>.tmpl                 # Шаблоны цветов MiniJinja
+│   └── <id>*.tmpl                # Шаблоны цветов MiniJinja (основной и extra_templates)
 ├── scripts/
-│   └── generate_registry.py      # Компактный индексатор версий и SHA-256 (запускается CI)
+│   ├── generate_registry.py      # Индексатор Registry v2: SHA-256, extra_templates и проверка MiniJinja
+│   └── rule_validator.py         # Валидатор схемы правил v2, безопасности путей и reload_cmd
+├── tests/
+│   └── test_generate_registry.py # Модульные тесты генератора и валидатора Registry v2
 └── .github/workflows/
-    └── validate.yml              # CI-проверка и автообновление registry.toml при пуше в main
+    └── validate.yml              # CI-тесты, проверка MiniJinja и автообновление registry.toml
 ```
 
 ---
@@ -102,19 +105,36 @@ termonet-apps/
 Чтобы добавить поддержку новой программы `<id>` (допустимы символы `^[a-z0-9][a-z0-9_-]*$`):
 
 1. **Создайте файл правила `rules/<id>.toml`:**
+   Можно задать стандартный основной `template` + `output_path` (`template` должен совпадать с `"<id>.tmpl"`), опустить их для правил только с `[[files]]` / `[[patches]]`, либо совместить оба варианта:
    ```toml
    version = 1
    name = "Foot"
-   template = "foot.tmpl"         # ОБЯЗАТЕЛЬНО должен совпадать с "<id>.tmpl"
+   template = "foot.tmpl"         # ОБЯЗАТЕЛЬНО совпадает с "<id>.tmpl", если задан основной вывод
    output_path = "~/.config/foot/colors-termonet.ini"
    target_config = "~/.config/foot/foot.ini"      # опционально
    import_line = "include=~/.config/foot/colors-termonet.ini" # опционально
    import_position = "bottom"     # "top" | "bottom" (по умолчанию "top")
    comment_style = "hash"         # "hash" | "blockcss" | "slash" | "doubledash" (опционально)
-   reload_cmd = ""                # опциональная команда перезагрузки
+   reload_cmd = ""                # опциональная команда перезагрузки (опасные команды блокируются)
+
+   # Опциональные доп. файлы ([[files]]): внешний шаблон (`extra_templates`) или встроенный `content`
+   # [[files]]
+   # template = "foot-extra.tmpl" # или content = "..."
+   # output_path = "~/.config/foot/extra.ini"
+   # write_mode = "overwrite"     # "overwrite" | "create_if_missing"
+   # when = "always"              # "always" | "dark" | "light"
+
+   # Опциональные структурные патчи ([[patches]]): format = "ini" | "json" | "marker_block"
+   # [[patches]]
+   # format = "ini"
+   # path = "~/.config/foot/foot.ini"
+   # section = "main"
+   # create_if_missing = false
+   # [patches.set]
+   # key = "{% if is_dark %}dark-val{% else %}light-val{% endif %}"
    ```
 
-2. **Создайте шаблон MiniJinja `templates/<id>.tmpl`:**
+2. **Создайте шаблон(ы) MiniJinja `templates/<id>.tmpl` (и дополнительные `extra_templates` из `[[files]]`/`[[patches]]`):**
    В первых 10 строках укажите `termonet-version: 1` в стиле комментариев языка:
    ```ini
    # termonet-version: 1
@@ -133,6 +153,7 @@ termonet-apps/
      `primary`, `on_primary`, `primary_container`, `on_primary_container`, `secondary`, `on_secondary`, `secondary_container`, `on_secondary_container`, `tertiary`, `on_tertiary`, `error`, `on_error`, `surface`, `on_surface`, `surface_variant`, `on_surface_variant`, `background`, `on_background`, `outline`.
    - **Терминальные ANSI (`terminal.*`, `terminal_dark.*`, `terminal_light.*`)**:
      `color0`..`color15`, `background`, `foreground`, `cursor`.
+   - **Контекст темы**: `is_dark` (`true` / `false`) и `mode` (`"dark"` | `"light"`).
    - **Базовый цвет**: `seed_color`.
    - **Свойства цвета и фильтры**:
      `.hex` (`#adc6ff`), `.strip` (`adc6ff`), `.rgb` (`173, 198, 255`), `.r`/`.g`/`.b`, `| hex`, `| strip`, `| stripped`, `| rgb`, `| hypr_rgb`, `| hypr_rgba("ee")`.
@@ -140,12 +161,13 @@ termonet-apps/
    </details>
 
 3. **Сделайте push (или откройте Pull Request) — вручную считать хэши не нужно!**
-   - **В Pull Request:** GitHub Actions автоматически проверяет `rules/*.toml` и синтаксис MiniJinja в `templates/*.tmpl` (`--validate-only`), не требуя ручного обновления `registry.toml`.
-   - **При push / merge в `main`:** GitHub Actions сам запускает `scripts/generate_registry.py`, пересчитывает `rule_sha256` / `template_sha256` и версии, а затем коммитит обновлённый `registry.toml` с `[skip ci]`.
-   - **Локально / правка метаданных:** чтобы задать `category`, `description`, `description_ru` или `min_termonet_version`, отредактируйте эти поля в `registry.toml` (при последующих запусках они сохранятся), либо запустите скрипт вручную:
+   - **В Pull Request:** GitHub Actions запускает `unittest`, валидирует `rules/*.toml` (схему Registry v2, безопасность путей и `reload_cmd`), проверяет синтаксис MiniJinja в `templates/*.tmpl` и встроенных выражениях правил (`--check-jinja --validate-only`), не требуя ручного обновления `registry.toml`.
+   - **При push / merge в `main`:** GitHub Actions прогоняет unit-тесты, проверяет MiniJinja (`--check-jinja`), пересчитывает `rule_sha256` / `template_sha256` / `extra_templates` и версии, а затем коммитит обновлённый `registry.toml` с `[skip ci]`.
+   - **Локально / правка метаданных:** чтобы задать `category`, `description`, `description_ru` или `min_termonet_version` (`>= 2.0.0`), отредактируйте эти поля в `registry.toml` (при последующих запусках они сохранятся) и проверьте изменения:
      ```bash
-     python3 scripts/generate_registry.py          # Обновить registry.toml локально
-     python3 scripts/generate_registry.py --check  # Проверить актуальность индекса
+     python3 -m unittest discover -s tests -v         # Запустить модульные тесты валидатора и генератора
+     python3 scripts/generate_registry.py             # Обновить registry.toml локально
+     python3 scripts/generate_registry.py --check     # Проверить актуальность индекса
      ```
 
    > **Подсказка для форков и своих репозиториев:** если вы форкнете этот репозиторий под свой набор конфигов, включите **Settings → Actions → General → Workflow permissions → Read and write permissions**, чтобы GitHub Actions мог автоматически коммитить `registry.toml`.
