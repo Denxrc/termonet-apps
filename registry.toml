@@ -73,6 +73,20 @@ rule_sha256 = "97e816554e91886401a17ae4eeeaea45aae7ac65d50c73f1d574941ebe9c1049"
 template_sha256 = "a9c3eb610a041e450f5b2145d3f401ee77a6ea5ebba3edb59587d3d61efdf8f6"
 
 [[programs]]
+id = "kde-colors"
+name = "KDE Colors"
+category = "other"
+description = "KDE Frameworks / Kirigami (kdeglobals) Material You color scheme for Qt Quick apps"
+description_ru = "Цветовая схема Material You для KDE Frameworks / Kirigami (kdeglobals, EasyEffects, KDE Connect)"
+rule = "rules/kde-colors.toml"
+template = "templates/kde-colors.tmpl"
+rule_version = 1
+template_version = 1
+min_termonet_version = "2.0.0"
+rule_sha256 = "b4dfd61aaa8e057484ab34b64e8a52f23750416438c68dace384b7a0ae02b595"
+template_sha256 = "d6b0d4a8022a477bfdd7f9a9dd0aab09bbf8b295d08599f1c41ec9cc6c69de48"
+
+[[programs]]
 id = "kitty"
 name = "Kitty"
 category = "terminal"

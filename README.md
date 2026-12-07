@@ -33,6 +33,7 @@
 | `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css`, `settings.ini` |
 | `hyprland` | Hyprland Lua | `compositor` | `~/.config/hypr/colors.lua` | `~/.config/hypr/hyprland.lua` |
 | `hyprland-conf` | Hyprland Conf | `compositor` | `~/.config/hypr/colors-termonet.conf` | `~/.config/hypr/hyprland.conf` |
+| `kde-colors` | KDE Colors | `other` | `~/.local/share/color-schemes/Termonet.colors` | `~/.config/kdeglobals` |
 | `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
 | `kvantum` | Kvantum | `other` | `~/.config/Kvantum/termonet/termonet.kvconfig`, `termonet.svg` | `~/.config/Kvantum/kvantum.kvconfig` |
 | `mako` | Mako | `notification` | `~/.config/mako/colors-termonet` | `~/.config/mako/config` |
@@ -53,6 +54,7 @@
 > - **OBS Studio:** select Theme `Yami` and Style `Termonet` once in **Settings → Appearance** (OBS 30.2+); restart OBS to see updated colors.
 > - **Qt6ct:** ensure `QT_QPA_PLATFORMTHEME=qt6ct` is set, open `qt6ct` → **Appearance → Palette: Custom → Color scheme: `termonet`**.
 > - **Kvantum:** install `x11-themes/kvantum` and select `Style: kvantum` once in `qt6ct` (or set `QT_STYLE_OVERRIDE=kvantum`); Termonet automatically activates the `termonet` theme in `~/.config/Kvantum/kvantum.kvconfig`.
+> - **Qt Quick / Kirigami (`kde-colors`):** apps built on KDE Frameworks (`EasyEffects 8.x`, `KDE Connect`, `Dolphin`, `Kate`) read `~/.config/kdeglobals` and are themed automatically when `kde-colors` is enabled (in **EasyEffects 8.x**, also select **Style → Color scheme → `Termonet`** once).
 
 ---
 

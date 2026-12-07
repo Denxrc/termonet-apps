@@ -1,0 +1,173 @@
+# ==============================================================================
+# Termonet KDE Frameworks / Kirigami Material You Color Scheme
+# Generated automatically by Termonet
+# termonet-version: 1
+# ==============================================================================
+{%- set c_base = ((active.surface.r * 82 + active.surface_variant.r * 18) // 100) ~ "," ~ ((active.surface.g * 82 + active.surface_variant.g * 18) // 100) ~ "," ~ ((active.surface.b * 82 + active.surface_variant.b * 18) // 100) -%}
+{%- set c_alt = ((active.surface.r * 74 + active.surface_variant.r * 26) // 100) ~ "," ~ ((active.surface.g * 74 + active.surface_variant.g * 26) // 100) ~ "," ~ ((active.surface.b * 74 + active.surface_variant.b * 26) // 100) -%}
+{%- set c_btn = ((active.surface.r * 62 + active.surface_variant.r * 38) // 100) ~ "," ~ ((active.surface.g * 62 + active.surface_variant.g * 38) // 100) ~ "," ~ ((active.surface.b * 62 + active.surface_variant.b * 38) // 100) -%}
+{%- set c_header = ((active.background.r * 86 + active.surface_variant.r * 14) // 100) ~ "," ~ ((active.background.g * 86 + active.surface_variant.g * 14) // 100) ~ "," ~ ((active.background.b * 86 + active.surface_variant.b * 14) // 100) -%}
+{%- set c_tooltip = ((active.surface.r * 55 + active.surface_variant.r * 45) // 100) ~ "," ~ ((active.surface.g * 55 + active.surface_variant.g * 45) // 100) ~ "," ~ ((active.surface.b * 55 + active.surface_variant.b * 45) // 100) -%}
+{%- set c_comp = ((active.background.r * 82 + active.surface_variant.r * 18) // 100) ~ "," ~ ((active.background.g * 82 + active.surface_variant.g * 18) // 100) ~ "," ~ ((active.background.b * 82 + active.surface_variant.b * 18) // 100) -%}
+{%- set c_muted = ((active.on_surface.r * 76 + active.surface.r * 24) // 100) ~ "," ~ ((active.on_surface.g * 76 + active.surface.g * 24) // 100) ~ "," ~ ((active.on_surface.b * 76 + active.surface.b * 24) // 100) -%}
+{%- set c_bg = active.background.r ~ "," ~ active.background.g ~ "," ~ active.background.b -%}
+{%- set c_on_bg = active.on_background.r ~ "," ~ active.on_background.g ~ "," ~ active.on_background.b -%}
+{%- set c_surf = active.surface.r ~ "," ~ active.surface.g ~ "," ~ active.surface.b -%}
+{%- set c_on_surf = active.on_surface.r ~ "," ~ active.on_surface.g ~ "," ~ active.on_surface.b -%}
+{%- set c_primary = active.primary.r ~ "," ~ active.primary.g ~ "," ~ active.primary.b -%}
+{%- set c_pc = active.primary_container.r ~ "," ~ active.primary_container.g ~ "," ~ active.primary_container.b -%}
+{%- set c_on_pc = active.on_primary_container.r ~ "," ~ active.on_primary_container.g ~ "," ~ active.on_primary_container.b -%}
+{%- set c_sc = active.secondary_container.r ~ "," ~ active.secondary_container.g ~ "," ~ active.secondary_container.b -%}
+{%- set c_on_sv = active.on_surface_variant.r ~ "," ~ active.on_surface_variant.g ~ "," ~ active.on_surface_variant.b -%}
+{%- set c_err = active.error.r ~ "," ~ active.error.g ~ "," ~ active.error.b -%}
+{%- set c_tert = active.tertiary.r ~ "," ~ active.tertiary.g ~ "," ~ active.tertiary.b -%}
+{%- set c_pos = terminal.color2.r ~ "," ~ terminal.color2.g ~ "," ~ terminal.color2.b -%}
+{%- set c_neu = terminal.color3.r ~ "," ~ terminal.color3.g ~ "," ~ terminal.color3.b %}
+
+[ColorEffects:Disabled]
+Color={{ c_btn }}
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+IntensityAmount=0.1
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color={{ c_muted }}
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate={{ c_pc }}
+BackgroundNormal={{ c_btn }}
+DecorationFocus={{ c_primary }}
+DecorationHover={{ c_primary }}
+ForegroundActive={{ c_primary }}
+ForegroundInactive={{ c_muted }}
+ForegroundLink={{ c_primary }}
+ForegroundNegative={{ c_err }}
+ForegroundNeutral={{ c_neu }}
+ForegroundNormal={{ c_on_surf }}
+ForegroundPositive={{ c_pos }}
+ForegroundVisited={{ c_tert }}
+
+[Colors:Complementary]
+BackgroundAlternate={{ c_pc }}
+BackgroundNormal={{ c_comp }}
+DecorationFocus={{ c_primary }}
+DecorationHover={{ c_primary }}
+ForegroundActive={{ c_primary }}
+ForegroundInactive={{ c_muted }}
+ForegroundLink={{ c_primary }}
+ForegroundNegative={{ c_err }}
+ForegroundNeutral={{ c_neu }}
+ForegroundNormal={{ c_on_surf }}
+ForegroundPositive={{ c_pos }}
+ForegroundVisited={{ c_tert }}
+
+[Colors:Header]
+BackgroundAlternate={{ c_bg }}
+BackgroundNormal={{ c_header }}
+DecorationFocus={{ c_primary }}
+DecorationHover={{ c_primary }}
+ForegroundActive={{ c_primary }}
+ForegroundInactive={{ c_muted }}
+ForegroundLink={{ c_primary }}
+ForegroundNegative={{ c_err }}
+ForegroundNeutral={{ c_neu }}
+ForegroundNormal={{ c_on_surf }}
+ForegroundPositive={{ c_pos }}
+ForegroundVisited={{ c_tert }}
+
+[Colors:Header][Inactive]
+BackgroundAlternate={{ c_header }}
+BackgroundNormal={{ c_bg }}
+DecorationFocus={{ c_primary }}
+DecorationHover={{ c_primary }}
+ForegroundActive={{ c_primary }}
+ForegroundInactive={{ c_muted }}
+ForegroundLink={{ c_primary }}
+ForegroundNegative={{ c_err }}
+ForegroundNeutral={{ c_neu }}
+ForegroundNormal={{ c_on_surf }}
+ForegroundPositive={{ c_pos }}
+ForegroundVisited={{ c_tert }}
+
+[Colors:Selection]
+BackgroundAlternate={{ c_sc }}
+BackgroundNormal={{ c_pc }}
+DecorationFocus={{ c_primary }}
+DecorationHover={{ c_primary }}
+ForegroundActive={{ c_on_pc }}
+ForegroundInactive={{ c_on_sv }}
+ForegroundLink={{ c_primary }}
+ForegroundNegative={{ c_err }}
+ForegroundNeutral={{ c_neu }}
+ForegroundNormal={{ c_on_pc }}
+ForegroundPositive={{ c_pos }}
+ForegroundVisited={{ c_tert }}
+
+[Colors:Tooltip]
+BackgroundAlternate={{ c_surf }}
+BackgroundNormal={{ c_tooltip }}
+DecorationFocus={{ c_primary }}
+DecorationHover={{ c_primary }}
+ForegroundActive={{ c_primary }}
+ForegroundInactive={{ c_muted }}
+ForegroundLink={{ c_primary }}
+ForegroundNegative={{ c_err }}
+ForegroundNeutral={{ c_neu }}
+ForegroundNormal={{ c_on_surf }}
+ForegroundPositive={{ c_pos }}
+ForegroundVisited={{ c_tert }}
+
+[Colors:View]
+BackgroundAlternate={{ c_alt }}
+BackgroundNormal={{ c_base }}
+DecorationFocus={{ c_primary }}
+DecorationHover={{ c_primary }}
+ForegroundActive={{ c_primary }}
+ForegroundInactive={{ c_muted }}
+ForegroundLink={{ c_primary }}
+ForegroundNegative={{ c_err }}
+ForegroundNeutral={{ c_neu }}
+ForegroundNormal={{ c_on_surf }}
+ForegroundPositive={{ c_pos }}
+ForegroundVisited={{ c_tert }}
+
+[Colors:Window]
+BackgroundAlternate={{ c_btn }}
+BackgroundNormal={{ c_bg }}
+DecorationFocus={{ c_primary }}
+DecorationHover={{ c_primary }}
+ForegroundActive={{ c_primary }}
+ForegroundInactive={{ c_muted }}
+ForegroundLink={{ c_primary }}
+ForegroundNegative={{ c_err }}
+ForegroundNeutral={{ c_neu }}
+ForegroundNormal={{ c_on_bg }}
+ForegroundPositive={{ c_pos }}
+ForegroundVisited={{ c_tert }}
+
+[General]
+ColorScheme=Termonet
+Name=Termonet
+shadeSortColumn=true
+
+[KDE]
+contrast=4
+
+[WM]
+activeBackground={{ c_header }}
+activeBlend={{ c_on_bg }}
+activeForeground={{ c_on_bg }}
+inactiveBackground={{ c_bg }}
+inactiveBlend={{ c_muted }}
+inactiveForeground={{ c_muted }}

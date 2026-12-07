@@ -1,0 +1,168 @@
+version = 1
+name = "KDE Colors"
+template = "kde-colors.tmpl"
+output_path = "~/.local/share/color-schemes/Termonet.colors"
+
+[[patches]]
+format = "ini"
+path = "~/.config/kdeglobals"
+section = "General"
+create_if_missing = true
+
+[patches.set]
+ColorScheme = "Termonet"
+shadeSortColumn = "true"
+
+[[patches]]
+format = "ini"
+path = "~/.config/kdeglobals"
+section = "Colors:Window"
+create_if_missing = true
+
+[patches.set]
+BackgroundAlternate = "{{ (active.surface.r * 62 + active.surface_variant.r * 38) // 100 }},{{ (active.surface.g * 62 + active.surface_variant.g * 38) // 100 }},{{ (active.surface.b * 62 + active.surface_variant.b * 38) // 100 }}"
+BackgroundNormal = "{{ active.background.r }},{{ active.background.g }},{{ active.background.b }}"
+DecorationFocus = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+DecorationHover = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundActive = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundInactive = "{{ (active.on_surface.r * 76 + active.surface.r * 24) // 100 }},{{ (active.on_surface.g * 76 + active.surface.g * 24) // 100 }},{{ (active.on_surface.b * 76 + active.surface.b * 24) // 100 }}"
+ForegroundLink = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundNegative = "{{ active.error.r }},{{ active.error.g }},{{ active.error.b }}"
+ForegroundNeutral = "{{ terminal.color3.r }},{{ terminal.color3.g }},{{ terminal.color3.b }}"
+ForegroundNormal = "{{ active.on_background.r }},{{ active.on_background.g }},{{ active.on_background.b }}"
+ForegroundPositive = "{{ terminal.color2.r }},{{ terminal.color2.g }},{{ terminal.color2.b }}"
+ForegroundVisited = "{{ active.tertiary.r }},{{ active.tertiary.g }},{{ active.tertiary.b }}"
+
+[[patches]]
+format = "ini"
+path = "~/.config/kdeglobals"
+section = "Colors:View"
+create_if_missing = true
+
+[patches.set]
+BackgroundAlternate = "{{ (active.surface.r * 74 + active.surface_variant.r * 26) // 100 }},{{ (active.surface.g * 74 + active.surface_variant.g * 26) // 100 }},{{ (active.surface.b * 74 + active.surface_variant.b * 26) // 100 }}"
+BackgroundNormal = "{{ (active.surface.r * 82 + active.surface_variant.r * 18) // 100 }},{{ (active.surface.g * 82 + active.surface_variant.g * 18) // 100 }},{{ (active.surface.b * 82 + active.surface_variant.b * 18) // 100 }}"
+DecorationFocus = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+DecorationHover = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundActive = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundInactive = "{{ (active.on_surface.r * 76 + active.surface.r * 24) // 100 }},{{ (active.on_surface.g * 76 + active.surface.g * 24) // 100 }},{{ (active.on_surface.b * 76 + active.surface.b * 24) // 100 }}"
+ForegroundLink = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundNegative = "{{ active.error.r }},{{ active.error.g }},{{ active.error.b }}"
+ForegroundNeutral = "{{ terminal.color3.r }},{{ terminal.color3.g }},{{ terminal.color3.b }}"
+ForegroundNormal = "{{ active.on_surface.r }},{{ active.on_surface.g }},{{ active.on_surface.b }}"
+ForegroundPositive = "{{ terminal.color2.r }},{{ terminal.color2.g }},{{ terminal.color2.b }}"
+ForegroundVisited = "{{ active.tertiary.r }},{{ active.tertiary.g }},{{ active.tertiary.b }}"
+
+[[patches]]
+format = "ini"
+path = "~/.config/kdeglobals"
+section = "Colors:Button"
+create_if_missing = true
+
+[patches.set]
+BackgroundAlternate = "{{ active.primary_container.r }},{{ active.primary_container.g }},{{ active.primary_container.b }}"
+BackgroundNormal = "{{ (active.surface.r * 62 + active.surface_variant.r * 38) // 100 }},{{ (active.surface.g * 62 + active.surface_variant.g * 38) // 100 }},{{ (active.surface.b * 62 + active.surface_variant.b * 38) // 100 }}"
+DecorationFocus = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+DecorationHover = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundActive = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundInactive = "{{ (active.on_surface.r * 76 + active.surface.r * 24) // 100 }},{{ (active.on_surface.g * 76 + active.surface.g * 24) // 100 }},{{ (active.on_surface.b * 76 + active.surface.b * 24) // 100 }}"
+ForegroundLink = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundNegative = "{{ active.error.r }},{{ active.error.g }},{{ active.error.b }}"
+ForegroundNeutral = "{{ terminal.color3.r }},{{ terminal.color3.g }},{{ terminal.color3.b }}"
+ForegroundNormal = "{{ active.on_surface.r }},{{ active.on_surface.g }},{{ active.on_surface.b }}"
+ForegroundPositive = "{{ terminal.color2.r }},{{ terminal.color2.g }},{{ terminal.color2.b }}"
+ForegroundVisited = "{{ active.tertiary.r }},{{ active.tertiary.g }},{{ active.tertiary.b }}"
+
+[[patches]]
+format = "ini"
+path = "~/.config/kdeglobals"
+section = "Colors:Selection"
+create_if_missing = true
+
+[patches.set]
+BackgroundAlternate = "{{ active.secondary_container.r }},{{ active.secondary_container.g }},{{ active.secondary_container.b }}"
+BackgroundNormal = "{{ active.primary_container.r }},{{ active.primary_container.g }},{{ active.primary_container.b }}"
+DecorationFocus = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+DecorationHover = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundActive = "{{ active.on_primary_container.r }},{{ active.on_primary_container.g }},{{ active.on_primary_container.b }}"
+ForegroundInactive = "{{ active.on_surface_variant.r }},{{ active.on_surface_variant.g }},{{ active.on_surface_variant.b }}"
+ForegroundLink = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundNegative = "{{ active.error.r }},{{ active.error.g }},{{ active.error.b }}"
+ForegroundNeutral = "{{ terminal.color3.r }},{{ terminal.color3.g }},{{ terminal.color3.b }}"
+ForegroundNormal = "{{ active.on_primary_container.r }},{{ active.on_primary_container.g }},{{ active.on_primary_container.b }}"
+ForegroundPositive = "{{ terminal.color2.r }},{{ terminal.color2.g }},{{ terminal.color2.b }}"
+ForegroundVisited = "{{ active.tertiary.r }},{{ active.tertiary.g }},{{ active.tertiary.b }}"
+
+[[patches]]
+format = "ini"
+path = "~/.config/kdeglobals"
+section = "Colors:Header"
+create_if_missing = true
+
+[patches.set]
+BackgroundAlternate = "{{ active.background.r }},{{ active.background.g }},{{ active.background.b }}"
+BackgroundNormal = "{{ (active.background.r * 86 + active.surface_variant.r * 14) // 100 }},{{ (active.background.g * 86 + active.surface_variant.g * 14) // 100 }},{{ (active.background.b * 86 + active.surface_variant.b * 14) // 100 }}"
+DecorationFocus = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+DecorationHover = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundActive = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundInactive = "{{ (active.on_surface.r * 76 + active.surface.r * 24) // 100 }},{{ (active.on_surface.g * 76 + active.surface.g * 24) // 100 }},{{ (active.on_surface.b * 76 + active.surface.b * 24) // 100 }}"
+ForegroundLink = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundNegative = "{{ active.error.r }},{{ active.error.g }},{{ active.error.b }}"
+ForegroundNeutral = "{{ terminal.color3.r }},{{ terminal.color3.g }},{{ terminal.color3.b }}"
+ForegroundNormal = "{{ active.on_surface.r }},{{ active.on_surface.g }},{{ active.on_surface.b }}"
+ForegroundPositive = "{{ terminal.color2.r }},{{ terminal.color2.g }},{{ terminal.color2.b }}"
+ForegroundVisited = "{{ active.tertiary.r }},{{ active.tertiary.g }},{{ active.tertiary.b }}"
+
+[[patches]]
+format = "ini"
+path = "~/.config/kdeglobals"
+section = "Colors:Tooltip"
+create_if_missing = true
+
+[patches.set]
+BackgroundAlternate = "{{ active.surface.r }},{{ active.surface.g }},{{ active.surface.b }}"
+BackgroundNormal = "{{ (active.surface.r * 55 + active.surface_variant.r * 45) // 100 }},{{ (active.surface.g * 55 + active.surface_variant.g * 45) // 100 }},{{ (active.surface.b * 55 + active.surface_variant.b * 45) // 100 }}"
+DecorationFocus = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+DecorationHover = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundActive = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundInactive = "{{ (active.on_surface.r * 76 + active.surface.r * 24) // 100 }},{{ (active.on_surface.g * 76 + active.surface.g * 24) // 100 }},{{ (active.on_surface.b * 76 + active.surface.b * 24) // 100 }}"
+ForegroundLink = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundNegative = "{{ active.error.r }},{{ active.error.g }},{{ active.error.b }}"
+ForegroundNeutral = "{{ terminal.color3.r }},{{ terminal.color3.g }},{{ terminal.color3.b }}"
+ForegroundNormal = "{{ active.on_surface.r }},{{ active.on_surface.g }},{{ active.on_surface.b }}"
+ForegroundPositive = "{{ terminal.color2.r }},{{ terminal.color2.g }},{{ terminal.color2.b }}"
+ForegroundVisited = "{{ active.tertiary.r }},{{ active.tertiary.g }},{{ active.tertiary.b }}"
+
+[[patches]]
+format = "ini"
+path = "~/.config/kdeglobals"
+section = "Colors:Complementary"
+create_if_missing = true
+
+[patches.set]
+BackgroundAlternate = "{{ active.primary_container.r }},{{ active.primary_container.g }},{{ active.primary_container.b }}"
+BackgroundNormal = "{{ (active.background.r * 82 + active.surface_variant.r * 18) // 100 }},{{ (active.background.g * 82 + active.surface_variant.g * 18) // 100 }},{{ (active.background.b * 82 + active.surface_variant.b * 18) // 100 }}"
+DecorationFocus = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+DecorationHover = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundActive = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundInactive = "{{ (active.on_surface.r * 76 + active.surface.r * 24) // 100 }},{{ (active.on_surface.g * 76 + active.surface.g * 24) // 100 }},{{ (active.on_surface.b * 76 + active.surface.b * 24) // 100 }}"
+ForegroundLink = "{{ active.primary.r }},{{ active.primary.g }},{{ active.primary.b }}"
+ForegroundNegative = "{{ active.error.r }},{{ active.error.g }},{{ active.error.b }}"
+ForegroundNeutral = "{{ terminal.color3.r }},{{ terminal.color3.g }},{{ terminal.color3.b }}"
+ForegroundNormal = "{{ active.on_surface.r }},{{ active.on_surface.g }},{{ active.on_surface.b }}"
+ForegroundPositive = "{{ terminal.color2.r }},{{ terminal.color2.g }},{{ terminal.color2.b }}"
+ForegroundVisited = "{{ active.tertiary.r }},{{ active.tertiary.g }},{{ active.tertiary.b }}"
+
+[[patches]]
+format = "ini"
+path = "~/.config/kdeglobals"
+section = "WM"
+create_if_missing = true
+
+[patches.set]
+activeBackground = "{{ (active.background.r * 86 + active.surface_variant.r * 14) // 100 }},{{ (active.background.g * 86 + active.surface_variant.g * 14) // 100 }},{{ (active.background.b * 86 + active.surface_variant.b * 14) // 100 }}"
+activeBlend = "{{ active.on_background.r }},{{ active.on_background.g }},{{ active.on_background.b }}"
+activeForeground = "{{ active.on_background.r }},{{ active.on_background.g }},{{ active.on_background.b }}"
+inactiveBackground = "{{ active.background.r }},{{ active.background.g }},{{ active.background.b }}"
+inactiveBlend = "{{ (active.on_surface.r * 76 + active.surface.r * 24) // 100 }},{{ (active.on_surface.g * 76 + active.surface.g * 24) // 100 }},{{ (active.on_surface.b * 76 + active.surface.b * 24) // 100 }}"
+inactiveForeground = "{{ (active.on_surface.r * 76 + active.surface.r * 24) // 100 }},{{ (active.on_surface.g * 76 + active.surface.g * 24) // 100 }},{{ (active.on_surface.b * 76 + active.surface.b * 24) // 100 }}"
