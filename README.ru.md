@@ -29,8 +29,8 @@
 | ID | Программа | Категория | Файл палитры | Целевой конфиг |
 | :--- | :--- | :--- | :--- | :--- |
 | `btop` | btop | `other` | `~/.config/btop/themes/termonet.theme` | `~/.config/btop/btop.conf` |
-| `gtk-3` | GTK 3 | `gtk` | `~/.config/gtk-3.0/colors.css` | `~/.config/gtk-3.0/gtk.css` |
-| `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css` |
+| `gtk-3` | GTK 3 | `gtk` | `~/.config/gtk-3.0/colors.css` | `~/.config/gtk-3.0/gtk.css`, `settings.ini` |
+| `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css`, `settings.ini` |
 | `hyprland` | Hyprland Lua | `compositor` | `~/.config/hypr/colors.lua` | `~/.config/hypr/hyprland.lua` |
 | `hyprland-conf` | Hyprland Conf | `compositor` | `~/.config/hypr/colors-termonet.conf` | `~/.config/hypr/hyprland.conf` |
 | `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
@@ -44,13 +44,7 @@
 | `yazi` | Yazi | `other` | `~/.config/yazi/flavors/termonet.yazi/flavor.toml` | `—` |
 
 > [!NOTE]
-> **GTK 3 (`gtk-3`):** GTK 3 применяет переменные Material You (`@window_bg_color`, `@accent_bg_color` и др.) только при активной теме `adw-gtk3` (встроенная `Adwaita` их игнорирует). Поскольку Termonet `v1.6.0` работает с одним выходным файлом и строкой импорта на правило, автоматическое создание `settings.ini` без затирания настроек потребует обновления самого Termonet (`ensure_files` / `is_dark`). Сейчас достаточно один раз установить `adw-gtk3` и включить его вручную через `~/.config/gtk-3.0/settings.ini` (либо `gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3`):
->
-> ```ini
-> [Settings]
-> gtk-theme-name=adw-gtk3-dark
-> gtk-application-prefer-dark-theme=1
-> ```
+> **GTK 3 и GTK 4 (`gtk-3`, `gtk-4`):** В Termonet `v2.0.0+` оба правила автоматически создают и недеструктивно патчат `~/.config/gtk-3.0/settings.ini` (`gtk-theme-name` и `gtk-application-prefer-dark-theme`) и `~/.config/gtk-4.0/settings.ini` (`gtk-application-prefer-dark-theme`) при применении и переключении тёмной/светлой темы, сохраняя ваши шрифты, иконки и комментарии. Чтобы GTK 3 подхватывал CSS-переменные Material You (`@window_bg_color`, `@accent_bg_color` и др.), в системе по-прежнему должен быть установлен пакет темы `adw-gtk3` (в сессиях GNOME `gsettings` может перекрывать `settings.ini`).
 >
 > **Одноразовое включение для тем без правки конфига (`micro`, `yazi`, `obs-studio`, `qt6ct`):**
 > - **Micro:** нажмите `Ctrl+E` и введите `set colorscheme termonet` (или добавьте `"colorscheme": "termonet"` в `~/.config/micro/settings.json`).

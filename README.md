@@ -29,8 +29,8 @@
 | ID | Program | Category | Output Path | Target Config |
 | :--- | :--- | :--- | :--- | :--- |
 | `btop` | btop | `other` | `~/.config/btop/themes/termonet.theme` | `~/.config/btop/btop.conf` |
-| `gtk-3` | GTK 3 | `gtk` | `~/.config/gtk-3.0/colors.css` | `~/.config/gtk-3.0/gtk.css` |
-| `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css` |
+| `gtk-3` | GTK 3 | `gtk` | `~/.config/gtk-3.0/colors.css` | `~/.config/gtk-3.0/gtk.css`, `settings.ini` |
+| `gtk-4` | GTK 4 | `gtk` | `~/.config/gtk-4.0/colors.css` | `~/.config/gtk-4.0/gtk.css`, `settings.ini` |
 | `hyprland` | Hyprland Lua | `compositor` | `~/.config/hypr/colors.lua` | `~/.config/hypr/hyprland.lua` |
 | `hyprland-conf` | Hyprland Conf | `compositor` | `~/.config/hypr/colors-termonet.conf` | `~/.config/hypr/hyprland.conf` |
 | `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
@@ -44,13 +44,7 @@
 | `yazi` | Yazi | `other` | `~/.config/yazi/flavors/termonet.yazi/flavor.toml` | `—` |
 
 > [!NOTE]
-> **GTK 3 (`gtk-3`):** GTK 3 only reads Material You variables (`@window_bg_color`, `@accent_bg_color`, etc.) when an `adw-gtk3` theme is active (default `Adwaita` ignores them). Because Termonet `v1.6.0` manages a single output file and import line per rule, automatic creation of `settings.ini` requires a future Termonet update (`ensure_files` / `is_dark`). For now, install `adw-gtk3` and enable it manually once via `~/.config/gtk-3.0/settings.ini` (or `gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3`):
->
-> ```ini
-> [Settings]
-> gtk-theme-name=adw-gtk3-dark
-> gtk-application-prefer-dark-theme=1
-> ```
+> **GTK 3 & GTK 4 (`gtk-3`, `gtk-4`):** In Termonet `v2.0.0+`, both rules automatically create and non-destructively patch `~/.config/gtk-3.0/settings.ini` (`gtk-theme-name` and `gtk-application-prefer-dark-theme`) and `~/.config/gtk-4.0/settings.ini` (`gtk-application-prefer-dark-theme`) whenever you apply or toggle dark/light themes, preserving your existing fonts, icons, and comments. For GTK 3 to read Material You CSS variables (`@window_bg_color`, `@accent_bg_color`, etc.), the `adw-gtk3` theme package still needs to be installed on your system (under GNOME sessions, `gsettings` may override `settings.ini`).
 >
 > **One-time activation for standalone themes (`micro`, `yazi`, `obs-studio`, `qt6ct`):**
 > - **Micro:** press `Ctrl+E` and run `set colorscheme termonet` (or add `"colorscheme": "termonet"` to `~/.config/micro/settings.json`).

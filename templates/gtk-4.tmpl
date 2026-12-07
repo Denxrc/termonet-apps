@@ -1,7 +1,7 @@
 /* ==============================================================================
  * Termonet GTK 4 / Libadwaita Material You Color Scheme
  * Generated automatically by Termonet
- * termonet-version: 2
+ * termonet-version: 4
  * ============================================================================== */
 
 @define-color accent_color {{ active.primary.hex }};
@@ -34,24 +34,24 @@
 @define-color headerbar_fg_color {{ active.on_surface.hex }};
 @define-color headerbar_border_color mix(@window_bg_color, @window_fg_color, 0.12);
 @define-color headerbar_backdrop_color @window_bg_color;
-@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+@define-color headerbar_shade_color rgba(0, 0, 0, {% if is_dark %}0.36{% else %}0.12{% endif %});
 
 @define-color card_bg_color mix(@window_bg_color, @window_fg_color, 0.05);
 @define-color card_fg_color @window_fg_color;
-@define-color card_shade_color rgba(0, 0, 0, 0.36);
+@define-color card_shade_color rgba(0, 0, 0, {% if is_dark %}0.36{% else %}0.07{% endif %});
 
 @define-color dialog_bg_color mix(@window_bg_color, @window_fg_color, 0.06);
 @define-color dialog_fg_color @window_fg_color;
 
 @define-color popover_bg_color mix(@window_bg_color, @window_fg_color, 0.08);
 @define-color popover_fg_color @window_fg_color;
-@define-color popover_shade_color rgba(0, 0, 0, 0.36);
+@define-color popover_shade_color rgba(0, 0, 0, {% if is_dark %}0.36{% else %}0.07{% endif %});
 
 @define-color sidebar_bg_color mix(@window_bg_color, {{ active.surface_variant.hex }}, 0.18);
 @define-color sidebar_fg_color @window_fg_color;
 @define-color sidebar_backdrop_color @window_bg_color;
 @define-color sidebar_border_color mix(@window_bg_color, @window_fg_color, 0.10);
-@define-color sidebar_shade_color rgba(0, 0, 0, 0.36);
+@define-color sidebar_shade_color rgba(0, 0, 0, {% if is_dark %}0.36{% else %}0.07{% endif %});
 
 @define-color secondary_sidebar_bg_color @sidebar_bg_color;
 @define-color secondary_sidebar_fg_color @sidebar_fg_color;
@@ -60,5 +60,88 @@
 
 @define-color thumbnail_bg_color mix(@window_bg_color, @window_fg_color, 0.08);
 @define-color thumbnail_fg_color @window_fg_color;
-@define-color shade_color rgba(0, 0, 0, 0.36);
+@define-color shade_color rgba(0, 0, 0, {% if is_dark %}0.36{% else %}0.07{% endif %});
 @define-color scrollbar_outline_color mix(@window_bg_color, @window_fg_color, 0.16);
+
+/* Libadwaita 1.6+ / GTK 4.16+ CSS custom properties */
+:root {
+    --accent-color: {{ active.primary.hex }};
+    --accent-bg-color: {{ active.primary.hex }};
+    --accent-fg-color: {{ active.on_primary.hex }};
+    --destructive-color: {{ active.error.hex }};
+    --destructive-bg-color: {{ active.error.hex }};
+    --destructive-fg-color: {{ active.on_error.hex }};
+    --success-color: {{ terminal.color2.hex }};
+    --success-bg-color: {{ terminal.color2.hex }};
+    --success-fg-color: {{ active.on_primary.hex }};
+    --warning-color: {{ terminal.color3.hex }};
+    --warning-bg-color: {{ terminal.color3.hex }};
+    --warning-fg-color: {{ active.on_primary.hex }};
+    --error-color: {{ active.error.hex }};
+    --error-bg-color: {{ active.error.hex }};
+    --error-fg-color: {{ active.on_error.hex }};
+    --window-bg-color: {{ active.background.hex }};
+    --window-fg-color: {{ active.on_background.hex }};
+    --view-bg-color: {{ active.surface.hex }};
+    --view-fg-color: {{ active.on_surface.hex }};
+}
+
+/* Classic GTK fallback tokens */
+@define-color theme_fg_color @window_fg_color;
+@define-color theme_text_color @view_fg_color;
+@define-color theme_bg_color @window_bg_color;
+@define-color theme_base_color @view_bg_color;
+@define-color theme_selected_bg_color @accent_bg_color;
+@define-color theme_selected_fg_color @accent_fg_color;
+@define-color insensitive_bg_color @window_bg_color;
+@define-color insensitive_fg_color {{ active.on_surface_variant.hex }};
+@define-color insensitive_base_color @view_bg_color;
+@define-color borders mix(@window_bg_color, @window_fg_color, 0.14);
+
+/* Plain GTK 4 Default theme color overrides (without altering Libadwaita geometry/buttons) */
+window.background:not(.osd) {
+    background-color: @window_bg_color;
+    color: @window_fg_color;
+}
+
+notebook > header {
+    background-color: @headerbar_bg_color;
+}
+
+notebook > stack {
+    background-color: @window_bg_color;
+}
+
+notebook > header.top > tabs > tab:checked {
+    box-shadow: inset 0 -2px @accent_bg_color;
+}
+
+notebook > header.bottom > tabs > tab:checked {
+    box-shadow: inset 0 2px @accent_bg_color;
+}
+
+notebook > header.left > tabs > tab:checked {
+    box-shadow: inset -2px 0 @accent_bg_color;
+}
+
+notebook > header.right > tabs > tab:checked {
+    box-shadow: inset 2px 0 @accent_bg_color;
+}
+
+scale:not(.osd) > trough > highlight {
+    background-color: @accent_bg_color;
+}
+
+progressbar > trough > progress {
+    background-color: @accent_bg_color;
+}
+
+switch:checked {
+    background-color: @accent_bg_color;
+}
+
+checkbutton > check:checked,
+checkbutton > radio:checked {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+}

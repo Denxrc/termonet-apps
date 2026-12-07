@@ -24,11 +24,11 @@ description = "GTK 3 and adw-gtk3 Material You @define-color CSS palette"
 description_ru = "Палитра Material You (@define-color CSS) для GTK 3 и adw-gtk3"
 rule = "rules/gtk-3.toml"
 template = "templates/gtk-3.tmpl"
-rule_version = 2
-template_version = 2
-min_termonet_version = "1.6.0"
-rule_sha256 = "08ab4ff26b0eeedc95368a11d5ea16abd0cb232f7b8eaf0c18ddaaa0fd467e31"
-template_sha256 = "d6d55fce83d06bb1053ce9536234cdce29c53f521810071facc8ba4c6f464343"
+rule_version = 3
+template_version = 3
+min_termonet_version = "2.0.0"
+rule_sha256 = "8404ca88348406a65faa8f96229fcc2670f1c899611ac44c4cb6e3bf6d70333a"
+template_sha256 = "3e04e04a79687bca81df4fead56d87bae14ca32ea0da3a4fc0948a8279a2abfa"
 
 [[programs]]
 id = "gtk-4"
@@ -38,11 +38,11 @@ description = "GTK 4 and Libadwaita Material You @define-color CSS palette"
 description_ru = "Палитра Material You (@define-color CSS) для GTK 4 и Libadwaita"
 rule = "rules/gtk-4.toml"
 template = "templates/gtk-4.tmpl"
-rule_version = 2
-template_version = 2
-min_termonet_version = "1.6.0"
-rule_sha256 = "aadb0ab52d765268ddfa7c4df6f6400f37a3b0f51baf9d4912620cf5078c8fc5"
-template_sha256 = "f3d12a45b3e83ffaf306a2804f537e4a5f5f43f92807ad882c3a314cba049422"
+rule_version = 3
+template_version = 4
+min_termonet_version = "2.0.0"
+rule_sha256 = "f18ad5320484a6e258501e603a023310d38b8be6ebf9592befbd7d9ae9fe22d9"
+template_sha256 = "6aedc9bcff7e276e34320bb91615b7f6b84d00122d50d8f4440992d3d4a17a8d"
 
 [[programs]]
 id = "hyprland-conf"

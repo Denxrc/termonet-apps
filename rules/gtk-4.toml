@@ -1,4 +1,4 @@
-version = 2
+version = 3
 name = "GTK 4"
 template = "gtk-4.tmpl"
 output_path = "~/.config/gtk-4.0/colors.css"
@@ -6,3 +6,12 @@ target_config = "~/.config/gtk-4.0/gtk.css"
 import_line = "@import 'colors.css';"
 import_position = "top"
 comment_style = "blockcss"
+
+[[patches]]
+format = "ini"
+path = "~/.config/gtk-4.0/settings.ini"
+section = "Settings"
+create_if_missing = true
+
+[patches.set]
+gtk-application-prefer-dark-theme = "{% if is_dark %}1{% else %}0{% endif %}"
