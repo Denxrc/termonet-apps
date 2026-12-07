@@ -1,0 +1,620 @@
+; ==============================================================================
+; Termonet Kvantum Material You Theme Configuration (Opaque Flat Style)
+; Generated automatically by Termonet
+; termonet-version: 1
+; ==============================================================================
+{%- set hx = "0123456789abcdef" -%}
+{%- set base_r = (active.surface.r * 82 + active.surface_variant.r * 18) // 100 -%}
+{%- set base_g = (active.surface.g * 82 + active.surface_variant.g * 18) // 100 -%}
+{%- set base_b = (active.surface.b * 82 + active.surface_variant.b * 18) // 100 -%}
+{%- set c_base = "#" ~ hx[base_r // 16] ~ hx[base_r % 16] ~ hx[base_g // 16] ~ hx[base_g % 16] ~ hx[base_b // 16] ~ hx[base_b % 16] -%}
+{%- set alt_r = (active.surface.r * 74 + active.surface_variant.r * 26) // 100 -%}
+{%- set alt_g = (active.surface.g * 74 + active.surface_variant.g * 26) // 100 -%}
+{%- set alt_b = (active.surface.b * 74 + active.surface_variant.b * 26) // 100 -%}
+{%- set c_alt = "#" ~ hx[alt_r // 16] ~ hx[alt_r % 16] ~ hx[alt_g // 16] ~ hx[alt_g % 16] ~ hx[alt_b // 16] ~ hx[alt_b % 16] -%}
+{%- set btn_r = (active.surface.r * 62 + active.surface_variant.r * 38) // 100 -%}
+{%- set btn_g = (active.surface.g * 62 + active.surface_variant.g * 38) // 100 -%}
+{%- set btn_b = (active.surface.b * 62 + active.surface_variant.b * 38) // 100 -%}
+{%- set c_btn = "#" ~ hx[btn_r // 16] ~ hx[btn_r % 16] ~ hx[btn_g // 16] ~ hx[btn_g % 16] ~ hx[btn_b // 16] ~ hx[btn_b % 16] -%}
+{%- set mid_r = (active.surface.r * 45 + active.surface_variant.r * 55) // 100 -%}
+{%- set mid_g = (active.surface.g * 45 + active.surface_variant.g * 55) // 100 -%}
+{%- set mid_b = (active.surface.b * 45 + active.surface_variant.b * 55) // 100 -%}
+{%- set c_mid = "#" ~ hx[mid_r // 16] ~ hx[mid_r % 16] ~ hx[mid_g // 16] ~ hx[mid_g % 16] ~ hx[mid_b // 16] ~ hx[mid_b % 16] -%}
+{%- set lgt_r = (active.surface.r * 25 + active.surface_variant.r * 75) // 100 -%}
+{%- set lgt_g = (active.surface.g * 25 + active.surface_variant.g * 75) // 100 -%}
+{%- set lgt_b = (active.surface.b * 25 + active.surface_variant.b * 75) // 100 -%}
+{%- set c_light = "#" ~ hx[lgt_r // 16] ~ hx[lgt_r % 16] ~ hx[lgt_g // 16] ~ hx[lgt_g % 16] ~ hx[lgt_b // 16] ~ hx[lgt_b % 16] -%}
+{%- set drk_r = (active.background.r * 85 + active.surface.r * 15) // 100 -%}
+{%- set drk_g = (active.background.g * 85 + active.surface.g * 15) // 100 -%}
+{%- set drk_b = (active.background.b * 85 + active.surface.b * 15) // 100 -%}
+{%- set c_dark = "#" ~ hx[drk_r // 16] ~ hx[drk_r % 16] ~ hx[drk_g // 16] ~ hx[drk_g % 16] ~ hx[drk_b // 16] ~ hx[drk_b % 16] -%}
+{%- set brd_r = (active.background.r * 78 + active.on_background.r * 22) // 100 -%}
+{%- set brd_g = (active.background.g * 78 + active.on_background.g * 22) // 100 -%}
+{%- set brd_b = (active.background.b * 78 + active.on_background.b * 22) // 100 -%}
+{%- set c_border = "#" ~ hx[brd_r // 16] ~ hx[brd_r % 16] ~ hx[brd_g // 16] ~ hx[brd_g % 16] ~ hx[brd_b // 16] ~ hx[brd_b % 16] -%}
+{%- set dis_r = (active.on_surface.r * 52 + active.surface.r * 48) // 100 -%}
+{%- set dis_g = (active.on_surface.g * 52 + active.surface.g * 48) // 100 -%}
+{%- set dis_b = (active.on_surface.b * 52 + active.surface.b * 48) // 100 -%}
+{%- set c_disabled_fg = "#" ~ hx[dis_r // 16] ~ hx[dis_r % 16] ~ hx[dis_g // 16] ~ hx[dis_g % 16] ~ hx[dis_b // 16] ~ hx[dis_b % 16] -%}
+{%- set mut_r = (active.on_surface.r * 76 + active.surface.r * 24) // 100 -%}
+{%- set mut_g = (active.on_surface.g * 76 + active.surface.g * 24) // 100 -%}
+{%- set mut_b = (active.on_surface.b * 76 + active.surface.b * 24) // 100 -%}
+{%- set c_muted_fg = "#" ~ hx[mut_r // 16] ~ hx[mut_r % 16] ~ hx[mut_g // 16] ~ hx[mut_g % 16] ~ hx[mut_b // 16] ~ hx[mut_b % 16] -%}
+{%- set tip_r = (active.surface.r * 55 + active.surface_variant.r * 45) // 100 -%}
+{%- set tip_g = (active.surface.g * 55 + active.surface_variant.g * 45) // 100 -%}
+{%- set tip_b = (active.surface.b * 55 + active.surface_variant.b * 45) // 100 -%}
+{%- set c_tooltip_bg = "#" ~ hx[tip_r // 16] ~ hx[tip_r % 16] ~ hx[tip_g // 16] ~ hx[tip_g % 16] ~ hx[tip_b // 16] ~ hx[tip_b % 16] %}
+
+[%General]
+author=Termonet
+comment=Material You opaque flat theme for Kvantum
+x11drag=all
+alt_mnemonic=true
+left_tabs=true
+attach_active_tab=true
+mirror_doc_tabs=false
+group_toolbar_buttons=false
+toolbar_item_spacing=3
+toolbar_interior_spacing=2
+spread_progressbar=true
+progressbar_thickness=6
+spread_menuitems=true
+spread_header=true
+composite=true
+menu_shadow_depth=6
+tooltip_shadow_depth=6
+splitter_width=6
+scroll_width=10
+scroll_arrows=false
+scroll_min_extent=44
+transient_scrollbar=true
+transient_groove=true
+scrollbar_in_view=true
+slider_width=4
+slider_handle_width=16
+slider_handle_length=16
+tickless_slider_handle_size=16
+center_toolbar_handle=true
+check_size=16
+textless_progressbar=false
+menubar_mouse_tracking=true
+toolbutton_style=0
+click_behavior=0
+translucent_windows=false
+blurring=false
+popup_blurring=false
+vertical_spin_indicators=false
+inline_spin_indicators=true
+inline_spin_separator=true
+spin_button_width=24
+fill_rubberband=false
+merge_menubar_with_toolbar=false
+small_icon_size=16
+large_icon_size=32
+button_icon_size=16
+toolbar_icon_size=20
+combo_as_lineedit=false
+square_combo_button=true
+combo_menu=true
+hide_combo_checkboxes=true
+combo_focus_rect=false
+layout_spacing=4
+tooltip_delay=-1
+submenu_overlap=0
+animate_states=true
+tree_branch_line=false
+contrast=1.00
+dialog_button_layout=2
+groupbox_top_label=true
+intensity=1.00
+joined_inactive_tabs=true
+no_inactiveness=false
+no_window_pattern=true
+reduce_menu_opacity=0
+reduce_window_opacity=0
+respect_DE=true
+saturation=1.00
+scrollable_menu=true
+submenu_delay=250
+dark_titlebar={% if is_dark %}true{% else %}false{% endif %}
+
+[GeneralColors]
+window.color={{ active.background.hex }}
+inactive.window.color={{ active.background.hex }}
+base.color={{ c_base }}
+inactive.base.color={{ c_base }}
+alt.base.color={{ c_alt }}
+inactive.alt.base.color={{ c_alt }}
+button.color={{ c_btn }}
+light.color={{ c_light }}
+mid.light.color={{ c_mid }}
+dark.color={{ c_dark }}
+mid.color={{ c_border }}
+highlight.color={{ active.primary_container.hex }}
+inactive.highlight.color={{ active.surface_variant.hex }}
+tooltip.base.color={{ c_tooltip_bg }}
+text.color={{ active.on_surface.hex }}
+inactive.text.color={{ c_muted_fg }}
+window.text.color={{ active.on_background.hex }}
+inactive.window.text.color={{ c_muted_fg }}
+button.text.color={{ active.on_surface.hex }}
+disabled.text.color={{ c_disabled_fg }}
+tooltip.text.color={{ active.on_surface.hex }}
+highlight.text.color={{ active.on_primary_container.hex }}
+link.color={{ active.primary.hex }}
+link.visited.color={{ active.tertiary.hex }}
+progress.indicator.text.color={{ active.on_primary.hex }}
+
+[Hacks]
+respect_darkness={% if is_dark %}true{% else %}false{% endif %}
+blur_translucent=false
+transparent_dolphin_view=false
+transparent_pcmanfm_view=false
+transparent_pcmanfm_sidepane=false
+transparent_ktitle_label=true
+transparent_menutitle=false
+transparent_arrow_button=true
+force_size_grip=true
+iconless_pushbutton=false
+iconless_menu=false
+disabled_icon_opacity=60
+normal_default_pushbutton=false
+single_top_toolbar=false
+tint_on_mouseover=0
+no_selection_tint=false
+middle_click_scroll=false
+
+[PanelButtonCommand]
+frame=true
+frame.element=button
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+frame.expansion=0
+interior=true
+interior.element=button
+indicator.element=arrow
+indicator.size=9
+text.normal.color={{ active.on_surface.hex }}
+text.normal.inactive.color={{ c_muted_fg }}
+text.focus.color={{ active.on_surface.hex }}
+text.press.color={{ active.on_surface.hex }}
+text.toggle.color={{ active.on_primary_container.hex }}
+text.toggle.inactive.color={{ active.on_surface_variant.hex }}
+text.shadow=false
+text.margin=1
+text.iconspacing=6
+text.margin.top=4
+text.margin.bottom=4
+text.margin.left=8
+text.margin.right=8
+min_width=+0.3font
+min_height=+0.3font
+
+[PanelButtonTool]
+inherits=PanelButtonCommand
+
+[ComboBox]
+inherits=PanelButtonCommand
+
+[ToolbarButton]
+inherits=PanelButtonCommand
+interior.element=tbutton
+frame.element=tbutton
+text.margin.top=3
+text.margin.bottom=3
+text.margin.left=5
+text.margin.right=5
+min_width=0
+min_height=0
+
+[Toolbar]
+inherits=PanelButtonCommand
+interior=true
+frame=true
+interior.element=menubar
+frame.element=menubar
+indicator.element=toolbar
+indicator.size=8
+frame.left=0
+frame.right=0
+frame.top=0
+frame.bottom=1
+text.margin=0
+text.normal.color={{ active.on_background.hex }}
+text.focus.color={{ active.on_background.hex }}
+
+[MenuBar]
+inherits=PanelButtonCommand
+interior=true
+frame=true
+interior.element=menubar
+frame.element=menubar
+frame.left=0
+frame.right=0
+frame.top=0
+frame.bottom=1
+text.normal.color={{ active.on_background.hex }}
+text.focus.color={{ active.on_background.hex }}
+
+[MenuBarItem]
+inherits=PanelButtonCommand
+interior=true
+frame=true
+interior.element=menubaritem
+frame.element=menubaritem
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+text.margin.left=6
+text.margin.right=6
+text.margin.top=3
+text.margin.bottom=3
+text.normal.color={{ active.on_background.hex }}
+text.focus.color={{ active.on_surface.hex }}
+text.press.color={{ active.on_surface.hex }}
+min_width=0
+min_height=0
+
+[LineEdit]
+inherits=PanelButtonCommand
+frame.element=lineedit
+interior.element=lineedit
+text.margin.left=4
+text.margin.right=4
+text.margin.top=4
+text.margin.bottom=4
+min_width=0
+min_height=0
+
+[Tab]
+inherits=PanelButtonCommand
+frame.element=tab
+interior.element=tab
+indicator.element=tab
+indicator.size=12
+focusFrame=true
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+text.margin.left=10
+text.margin.right=10
+text.margin.top=4
+text.margin.bottom=5
+text.normal.color={{ c_muted_fg }}
+text.normal.inactive.color={{ c_disabled_fg }}
+text.focus.color={{ active.on_surface.hex }}
+text.press.color={{ active.on_surface.hex }}
+text.toggle.color={{ active.on_surface.hex }}
+text.toggle.inactive.color={{ c_muted_fg }}
+text.bold=false
+min_width=4font
+min_height=0
+
+[TabBarFrame]
+inherits=PanelButtonCommand
+frame=true
+interior=true
+frame.element=tabbarframe
+interior.element=tabbarframe
+frame.top=1
+frame.bottom=2
+frame.left=1
+frame.right=1
+min_width=0
+min_height=0
+
+[TabFrame]
+inherits=PanelButtonCommand
+frame=true
+interior=false
+frame.element=common
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+min_width=0
+min_height=0
+
+[GenericFrame]
+inherits=PanelButtonCommand
+frame=true
+interior=false
+frame.element=common
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+min_width=0
+min_height=0
+
+[GroupBox]
+inherits=GenericFrame
+frame=true
+interior=false
+frame.element=group
+text.margin=0
+text.normal.color={{ active.on_background.hex }}
+text.focus.color={{ active.on_background.hex }}
+text.press.color={{ active.on_background.hex }}
+
+[Dock]
+inherits=GenericFrame
+frame=true
+interior=false
+frame.element=common
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+
+[DockTitle]
+inherits=PanelButtonCommand
+frame=false
+interior=false
+text.normal.color={{ active.on_background.hex }}
+text.focus.color={{ active.on_background.hex }}
+text.bold=true
+text.margin.top=2
+text.margin.bottom=2
+min_width=0
+min_height=0
+
+[HeaderSection]
+inherits=PanelButtonCommand
+frame=true
+interior=true
+frame.element=header
+interior.element=header
+indicator.element=arrow
+indicator.size=9
+frame.top=1
+frame.bottom=1
+frame.left=1
+frame.right=1
+text.margin.top=4
+text.margin.bottom=4
+text.margin.left=6
+text.margin.right=6
+text.normal.color={{ c_muted_fg }}
+text.normal.inactive.color={{ c_disabled_fg }}
+text.focus.color={{ active.on_surface.hex }}
+text.toggle.color={{ active.on_surface.hex }}
+text.bold=false
+min_width=0
+min_height=0
+
+[ItemView]
+inherits=PanelButtonCommand
+frame=true
+interior=true
+frame.element=itemview
+interior.element=itemview
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+text.margin.top=3
+text.margin.bottom=3
+text.margin.left=6
+text.margin.right=6
+text.normal.color={{ active.on_surface.hex }}
+text.normal.inactive.color={{ c_muted_fg }}
+text.focus.color={{ active.on_surface.hex }}
+text.press.color={{ active.on_primary_container.hex }}
+text.toggle.color={{ active.on_primary_container.hex }}
+text.toggle.inactive.color={{ active.on_surface.hex }}
+min_width=0
+min_height=0
+
+[Menu]
+inherits=PanelButtonCommand
+frame=true
+interior=true
+frame.element=menu
+interior.element=menu
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+text.normal.color={{ active.on_surface.hex }}
+min_width=0
+min_height=0
+
+[MenuItem]
+inherits=PanelButtonCommand
+frame=true
+interior=true
+frame.element=menuitem
+interior.element=menuitem
+indicator.element=menuitem
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+text.normal.color={{ active.on_surface.hex }}
+text.focus.color={{ active.on_primary_container.hex }}
+text.margin.top=3
+text.margin.bottom=3
+text.margin.left=12
+text.margin.right=8
+min_width=0
+min_height=0
+
+[ToolTip]
+inherits=GenericFrame
+frame=true
+interior=true
+frame.element=tooltip
+interior.element=tooltip
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+text.margin=2
+
+[Progressbar]
+inherits=PanelButtonCommand
+frame=true
+interior=true
+frame.element=progress
+interior.element=progress
+frame.top=3
+frame.bottom=3
+frame.left=3
+frame.right=3
+text.margin=0
+text.normal.color={{ c_muted_fg }}
+text.normal.inactive.color={{ c_disabled_fg }}
+text.focus.color={{ active.on_surface.hex }}
+text.press.color={{ active.on_surface.hex }}
+text.toggle.color={{ active.on_surface.hex }}
+min_width=0
+min_height=0
+
+[ProgressbarContents]
+inherits=PanelButtonCommand
+frame=true
+interior=true
+frame.element=progress-pattern
+interior.element=progress-pattern
+frame.top=3
+frame.bottom=3
+frame.left=3
+frame.right=3
+min_width=0
+min_height=0
+
+[Slider]
+inherits=PanelButtonCommand
+frame=true
+interior=true
+frame.element=slider
+interior.element=slider
+frame.top=2
+frame.bottom=2
+frame.left=2
+frame.right=2
+min_width=0
+min_height=0
+
+[SliderCursor]
+inherits=PanelButtonCommand
+frame=false
+interior=true
+interior.element=slidercursor
+min_width=0
+min_height=0
+
+[Scrollbar]
+inherits=PanelButtonCommand
+frame=false
+interior=false
+indicator.element=arrow
+indicator.size=9
+min_width=0
+min_height=0
+
+[ScrollbarSlider]
+inherits=PanelButtonCommand
+frame=true
+interior=false
+frame.element=scrollbarslider
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
+indicator.element=grip
+indicator.size=4
+min_width=0
+min_height=0
+
+[ScrollbarGroove]
+inherits=PanelButtonCommand
+frame=false
+interior=false
+min_width=0
+min_height=0
+
+[CheckBox]
+inherits=PanelButtonCommand
+frame=false
+interior=true
+interior.element=checkbox
+text.normal.color={{ active.on_background.hex }}
+text.focus.color={{ active.on_background.hex }}
+text.margin.top=2
+text.margin.bottom=2
+min_width=0
+min_height=0
+
+[RadioButton]
+inherits=PanelButtonCommand
+frame=false
+interior=true
+interior.element=radio
+text.normal.color={{ active.on_background.hex }}
+text.focus.color={{ active.on_background.hex }}
+text.margin.top=2
+text.margin.bottom=2
+min_width=0
+min_height=0
+
+[IndicatorArrow]
+indicator.element=arrow
+indicator.size=9
+
+[DropDownButton]
+inherits=PanelButtonCommand
+indicator.element=arrow
+indicator.size=9
+
+[IndicatorSpinBox]
+inherits=PanelButtonCommand
+frame.element=button
+interior.element=button
+indicator.element=iarrow
+indicator.size=10
+min_width=0
+min_height=0
+
+[TreeExpander]
+inherits=PanelButtonCommand
+frame=false
+interior=false
+indicator.element=tree
+indicator.size=11
+min_width=0
+min_height=0
+
+[SizeGrip]
+indicator.element=resize-grip
+
+[TitleBar]
+inherits=PanelButtonCommand
+frame=false
+interior=true
+interior.element=titlebar
+indicator.element=arrow
+indicator.size=12
+text.normal.color={{ c_muted_fg }}
+text.focus.color={{ active.on_surface.hex }}
+text.bold=true
+min_width=0
+min_height=0
+
+[Splitter]
+indicator.size=24
+
+[StatusBar]
+inherits=GenericFrame
+frame=false
+interior=false
+
+[ToolboxTab]
+inherits=PanelButtonCommand
+min_width=0
+min_height=0

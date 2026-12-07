@@ -34,6 +34,7 @@
 | `hyprland` | Hyprland Lua | `compositor` | `~/.config/hypr/colors.lua` | `~/.config/hypr/hyprland.lua` |
 | `hyprland-conf` | Hyprland Conf | `compositor` | `~/.config/hypr/colors-termonet.conf` | `~/.config/hypr/hyprland.conf` |
 | `kitty` | Kitty | `terminal` | `~/.config/kitty/colors-termonet.conf` | `~/.config/kitty/kitty.conf` |
+| `kvantum` | Kvantum | `other` | `~/.config/Kvantum/termonet/termonet.kvconfig`, `termonet.svg` | `~/.config/Kvantum/kvantum.kvconfig` |
 | `mako` | Mako | `notification` | `~/.config/mako/colors-termonet` | `~/.config/mako/config` |
 | `micro` | Micro | `editor` | `~/.config/micro/colorschemes/termonet.micro` | `—` |
 | `niri` | Niri | `compositor` | `~/.config/niri/colors.kdl` | `~/.config/niri/config.kdl` |
@@ -51,6 +52,7 @@
 > - **Yazi:** add `[flavor]` to `~/.config/yazi/theme.toml` (`dark = "termonet"` and `light = "termonet"`).
 > - **OBS Studio:** select Theme `Yami` and Style `Termonet` once in **Settings → Appearance** (OBS 30.2+); restart OBS to see updated colors.
 > - **Qt6ct:** ensure `QT_QPA_PLATFORMTHEME=qt6ct` is set, open `qt6ct` → **Appearance → Palette: Custom → Color scheme: `termonet`**.
+> - **Kvantum:** install `x11-themes/kvantum` and select `Style: kvantum` once in `qt6ct` (or set `QT_STYLE_OVERRIDE=kvantum`); Termonet automatically activates the `termonet` theme in `~/.config/Kvantum/kvantum.kvconfig`.
 
 ---
 

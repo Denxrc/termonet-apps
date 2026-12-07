@@ -87,6 +87,25 @@ rule_sha256 = "01011b49f2f6c29db35a8fa80424b05ca532885d254b6c267bd1e501680d63db"
 template_sha256 = "c618bad0d03722dd58653d23f2f52f0a90f60d2d20bf056023e282338e26ad4a"
 
 [[programs]]
+id = "kvantum"
+name = "Kvantum"
+category = "other"
+description = "Kvantum opaque Material You flat theme (kvconfig + SVG) for Qt 5/6 apps"
+description_ru = "Непрозрачная плоская тема Material You для Qt 5/6 через движок Kvantum (kvconfig + SVG)"
+rule = "rules/kvantum.toml"
+template = "templates/kvantum.tmpl"
+rule_version = 1
+template_version = 1
+min_termonet_version = "2.0.0"
+rule_sha256 = "109d18b6c94e5318dead8e4d68436c753c920f2ff7c8314792fbf9c4091fda85"
+template_sha256 = "1b58941ec77d59b4343bc380f29ef33270a837ca0acec3c797783071d772c9e5"
+
+[[programs.extra_templates]]
+path = "templates/kvantum-svg.tmpl"
+version = 1
+sha256 = "958ca8ce771650a9ab0b635f635ffda698b657f6569906867dd2f4942196bbe0"
+
+[[programs]]
 id = "mako"
 name = "Mako"
 category = "notification"

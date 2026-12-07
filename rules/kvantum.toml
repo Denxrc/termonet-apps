@@ -1,0 +1,17 @@
+version = 1
+name = "Kvantum"
+template = "kvantum.tmpl"
+output_path = "~/.config/Kvantum/termonet/termonet.kvconfig"
+
+[[files]]
+template = "kvantum-svg.tmpl"
+output_path = "~/.config/Kvantum/termonet/termonet.svg"
+
+[[patches]]
+format = "ini"
+path = "~/.config/Kvantum/kvantum.kvconfig"
+section = "General"
+create_if_missing = true
+
+[patches.set]
+theme = "termonet"

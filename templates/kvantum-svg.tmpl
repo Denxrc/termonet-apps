@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- termonet-version: 1 -->
+{%- set hx = "0123456789abcdef" -%}
+{%- set base_r = (active.surface.r * 82 + active.surface_variant.r * 18) // 100 -%}
+{%- set base_g = (active.surface.g * 82 + active.surface_variant.g * 18) // 100 -%}
+{%- set base_b = (active.surface.b * 82 + active.surface_variant.b * 18) // 100 -%}
+{%- set c_base = "#" ~ hx[base_r // 16] ~ hx[base_r % 16] ~ hx[base_g // 16] ~ hx[base_g % 16] ~ hx[base_b // 16] ~ hx[base_b % 16] -%}
+{%- set btn_r = (active.surface.r * 62 + active.surface_variant.r * 38) // 100 -%}
+{%- set btn_g = (active.surface.g * 62 + active.surface_variant.g * 38) // 100 -%}
+{%- set btn_b = (active.surface.b * 62 + active.surface_variant.b * 38) // 100 -%}
+{%- set c_btn = "#" ~ hx[btn_r // 16] ~ hx[btn_r % 16] ~ hx[btn_g // 16] ~ hx[btn_g % 16] ~ hx[btn_b // 16] ~ hx[btn_b % 16] -%}
+{%- set bh_r = (btn_r * 84 + active.on_surface.r * 16) // 100 -%}
+{%- set bh_g = (btn_g * 84 + active.on_surface.g * 16) // 100 -%}
+{%- set bh_b = (btn_b * 84 + active.on_surface.b * 16) // 100 -%}
+{%- set c_btn_hover = "#" ~ hx[bh_r // 16] ~ hx[bh_r % 16] ~ hx[bh_g // 16] ~ hx[bh_g % 16] ~ hx[bh_b // 16] ~ hx[bh_b % 16] -%}
+{%- set bp_r = (btn_r * 74 + active.primary.r * 26) // 100 -%}
+{%- set bp_g = (btn_g * 74 + active.primary.g * 26) // 100 -%}
+{%- set bp_b = (btn_b * 74 + active.primary.b * 26) // 100 -%}
+{%- set c_btn_press = "#" ~ hx[bp_r // 16] ~ hx[bp_r % 16] ~ hx[bp_g // 16] ~ hx[bp_g % 16] ~ hx[bp_b // 16] ~ hx[bp_b % 16] -%}
+{%- set brd_r = (active.background.r * 78 + active.on_background.r * 22) // 100 -%}
+{%- set brd_g = (active.background.g * 78 + active.on_background.g * 22) // 100 -%}
+{%- set brd_b = (active.background.b * 78 + active.on_background.b * 22) // 100 -%}
+{%- set c_border = "#" ~ hx[brd_r // 16] ~ hx[brd_r % 16] ~ hx[brd_g // 16] ~ hx[brd_g % 16] ~ hx[brd_b // 16] ~ hx[brd_b % 16] -%}
+{%- set sub_r = (active.background.r * 88 + active.on_background.r * 12) // 100 -%}
+{%- set sub_g = (active.background.g * 88 + active.on_background.g * 12) // 100 -%}
+{%- set sub_b = (active.background.b * 88 + active.on_background.b * 12) // 100 -%}
+{%- set c_border_subtle = "#" ~ hx[sub_r // 16] ~ hx[sub_r % 16] ~ hx[sub_g // 16] ~ hx[sub_g % 16] ~ hx[sub_b // 16] ~ hx[sub_b % 16] -%}
+{%- set hdr_r = (active.background.r * 86 + active.surface_variant.r * 14) // 100 -%}
+{%- set hdr_g = (active.background.g * 86 + active.surface_variant.g * 14) // 100 -%}
+{%- set hdr_b = (active.background.b * 86 + active.surface_variant.b * 14) // 100 -%}
+{%- set c_header = "#" ~ hx[hdr_r // 16] ~ hx[hdr_r % 16] ~ hx[hdr_g // 16] ~ hx[hdr_g % 16] ~ hx[hdr_b // 16] ~ hx[hdr_b % 16] -%}
+{%- set mnu_r = (active.surface.r * 68 + active.surface_variant.r * 32) // 100 -%}
+{%- set mnu_g = (active.surface.g * 68 + active.surface_variant.g * 32) // 100 -%}
+{%- set mnu_b = (active.surface.b * 68 + active.surface_variant.b * 32) // 100 -%}
+{%- set c_menu = "#" ~ hx[mnu_r // 16] ~ hx[mnu_r % 16] ~ hx[mnu_g // 16] ~ hx[mnu_g % 16] ~ hx[mnu_b // 16] ~ hx[mnu_b % 16] -%}
+{%- set trg_r = (active.background.r * 65 + active.surface_variant.r * 35) // 100 -%}
+{%- set trg_g = (active.background.g * 65 + active.surface_variant.g * 35) // 100 -%}
+{%- set trg_b = (active.background.b * 65 + active.surface_variant.b * 35) // 100 -%}
+{%- set c_trough = "#" ~ hx[trg_r // 16] ~ hx[trg_r % 16] ~ hx[trg_g // 16] ~ hx[trg_g % 16] ~ hx[trg_b // 16] ~ hx[trg_b % 16] -%}
+{%- set scr_r = (active.surface.r * 55 + active.on_surface.r * 45) // 100 -%}
+{%- set scr_g = (active.surface.g * 55 + active.on_surface.g * 45) // 100 -%}
+{%- set scr_b = (active.surface.b * 55 + active.on_surface.b * 45) // 100 -%}
+{%- set c_scroll = "#" ~ hx[scr_r // 16] ~ hx[scr_r % 16] ~ hx[scr_g // 16] ~ hx[scr_g % 16] ~ hx[scr_b // 16] ~ hx[scr_b % 16] -%}
+{%- set sch_r = (active.surface.r * 35 + active.on_surface.r * 65) // 100 -%}
+{%- set sch_g = (active.surface.g * 35 + active.on_surface.g * 65) // 100 -%}
+{%- set sch_b = (active.surface.b * 35 + active.on_surface.b * 65) // 100 -%}
+{%- set c_scroll_hover = "#" ~ hx[sch_r // 16] ~ hx[sch_r % 16] ~ hx[sch_g // 16] ~ hx[sch_g % 16] ~ hx[sch_b // 16] ~ hx[sch_b % 16] -%}
+{%- set ih_r = (active.surface.r * 86 + active.on_surface.r * 14) // 100 -%}
+{%- set ih_g = (active.surface.g * 86 + active.on_surface.g * 14) // 100 -%}
+{%- set ih_b = (active.surface.b * 86 + active.on_surface.b * 14) // 100 -%}
+{%- set c_item_hover = "#" ~ hx[ih_r // 16] ~ hx[ih_r % 16] ~ hx[ih_g // 16] ~ hx[ih_g % 16] ~ hx[ih_b // 16] ~ hx[ih_b % 16] -%}
+{%- set dis_bg_r = (active.background.r * 82 + active.surface_variant.r * 18) // 100 -%}
+{%- set dis_bg_g = (active.background.g * 82 + active.surface_variant.g * 18) // 100 -%}
+{%- set dis_bg_b = (active.background.b * 82 + active.surface_variant.b * 18) // 100 -%}
+{%- set c_disabled_bg = "#" ~ hx[dis_bg_r // 16] ~ hx[dis_bg_r % 16] ~ hx[dis_bg_g // 16] ~ hx[dis_bg_g % 16] ~ hx[dis_bg_b // 16] ~ hx[dis_bg_b % 16] -%}
+{%- set dis_fg_r = (active.on_surface.r * 45 + active.surface.r * 55) // 100 -%}
+{%- set dis_fg_g = (active.on_surface.g * 45 + active.surface.g * 55) // 100 -%}
+{%- set dis_fg_b = (active.on_surface.b * 45 + active.surface.b * 55) // 100 -%}
+{%- set c_disabled_fg = "#" ~ hx[dis_fg_r // 16] ~ hx[dis_fg_r % 16] ~ hx[dis_fg_g // 16] ~ hx[dis_fg_g % 16] ~ hx[dis_fg_b // 16] ~ hx[dis_fg_b % 16] -%}
+{%- set tip_r = (active.surface.r * 55 + active.surface_variant.r * 45) // 100 -%}
+{%- set tip_g = (active.surface.g * 55 + active.surface_variant.g * 45) // 100 -%}
+{%- set tip_b = (active.surface.b * 55 + active.surface_variant.b * 45) // 100 -%}
+{%- set c_tooltip_bg = "#" ~ hx[tip_r // 16] ~ hx[tip_r % 16] ~ hx[tip_g // 16] ~ hx[tip_g % 16] ~ hx[tip_b // 16] ~ hx[tip_b % 16] -%}
+{%- set c_fg = active.on_surface.hex -%}
+{%- set c_accent = active.primary.hex -%}
+{%- set c_on_accent = active.on_primary.hex -%}
+{%- set c_pc = active.primary_container.hex -%}
+
+{%- macro nine_slice(name, bg, border) %}
+  <g id="{{ name }}">
+    <rect x="4" y="4" width="8" height="8" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-top">
+    <rect x="4" y="0" width="8" height="4" fill="{{ bg }}"/>
+    <rect x="4" y="0" width="8" height="1" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-bottom">
+    <rect x="4" y="12" width="8" height="4" fill="{{ bg }}"/>
+    <rect x="4" y="15" width="8" height="1" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-left">
+    <rect x="0" y="4" width="4" height="8" fill="{{ bg }}"/>
+    <rect x="0" y="4" width="1" height="8" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-right">
+    <rect x="12" y="4" width="4" height="8" fill="{{ bg }}"/>
+    <rect x="15" y="4" width="1" height="8" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-topleft">
+    <rect x="0" y="0" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 4,0 L 4,4 L 0,4 A 4,4 0 0 1 4,0 Z" fill="{{ bg }}"/>
+    <path d="M 4,0 A 4,4 0 0 0 0,4 L 1,4 A 3,3 0 0 1 4,1 Z" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-topright">
+    <rect x="12" y="0" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 12,0 A 4,4 0 0 1 16,4 L 12,4 Z" fill="{{ bg }}"/>
+    <path d="M 12,0 A 4,4 0 0 1 16,4 L 15,4 A 3,3 0 0 0 12,1 Z" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-bottomleft">
+    <rect x="0" y="12" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 0,12 A 4,4 0 0 0 4,16 L 4,12 Z" fill="{{ bg }}"/>
+    <path d="M 0,12 A 4,4 0 0 0 4,16 L 4,15 A 3,3 0 0 1 1,12 Z" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-bottomright">
+    <rect x="12" y="12" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 16,12 A 4,4 0 0 1 12,16 L 12,12 Z" fill="{{ bg }}"/>
+    <path d="M 16,12 A 4,4 0 0 1 12,16 L 12,15 A 3,3 0 0 0 15,12 Z" fill="{{ border }}"/>
+  </g>
+{%- endmacro %}
+
+{%- macro nine_slice_border_only(name, border) %}
+  <g id="{{ name }}">
+    <rect x="4" y="4" width="8" height="8" fill="#000000" fill-opacity="0"/>
+  </g>
+  <g id="{{ name }}-top">
+    <rect x="4" y="0" width="8" height="4" fill="#000000" fill-opacity="0"/>
+    <rect x="4" y="0" width="8" height="1" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-bottom">
+    <rect x="4" y="12" width="8" height="4" fill="#000000" fill-opacity="0"/>
+    <rect x="4" y="15" width="8" height="1" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-left">
+    <rect x="0" y="4" width="4" height="8" fill="#000000" fill-opacity="0"/>
+    <rect x="0" y="4" width="1" height="8" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-right">
+    <rect x="12" y="4" width="4" height="8" fill="#000000" fill-opacity="0"/>
+    <rect x="15" y="4" width="1" height="8" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-topleft">
+    <rect x="0" y="0" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 4,0 A 4,4 0 0 0 0,4 L 1,4 A 3,3 0 0 1 4,1 Z" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-topright">
+    <rect x="12" y="0" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 12,0 A 4,4 0 0 1 16,4 L 15,4 A 3,3 0 0 0 12,1 Z" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-bottomleft">
+    <rect x="0" y="12" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 0,12 A 4,4 0 0 0 4,16 L 4,15 A 3,3 0 0 1 1,12 Z" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-bottomright">
+    <rect x="12" y="12" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 16,12 A 4,4 0 0 1 12,16 L 12,15 A 3,3 0 0 0 15,12 Z" fill="{{ border }}"/>
+  </g>
+{%- endmacro %}
+
+{%- macro bar_bottom(name, bg, border) %}
+  <g id="{{ name }}">
+    <rect x="4" y="4" width="8" height="8" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-top">
+    <rect x="4" y="0" width="8" height="4" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-bottom">
+    <rect x="4" y="12" width="8" height="4" fill="{{ bg }}"/>
+    <rect x="4" y="15" width="8" height="1" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-left">
+    <rect x="0" y="4" width="4" height="8" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-right">
+    <rect x="12" y="4" width="4" height="8" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-topleft">
+    <rect x="0" y="0" width="4" height="4" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-topright">
+    <rect x="12" y="0" width="4" height="4" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-bottomleft">
+    <rect x="0" y="12" width="4" height="4" fill="{{ bg }}"/>
+    <rect x="0" y="15" width="4" height="1" fill="{{ border }}"/>
+  </g>
+  <g id="{{ name }}-bottomright">
+    <rect x="12" y="12" width="4" height="4" fill="{{ bg }}"/>
+    <rect x="12" y="15" width="4" height="1" fill="{{ border }}"/>
+  </g>
+{%- endmacro %}
+
+{%- macro tab_active(name, bg, accent) %}
+  <g id="{{ name }}">
+    <rect x="4" y="4" width="8" height="8" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-top">
+    <rect x="4" y="0" width="8" height="4" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-bottom">
+    <rect x="4" y="12" width="8" height="4" fill="{{ bg }}"/>
+    <rect x="4" y="14" width="8" height="2" fill="{{ accent }}"/>
+  </g>
+  <g id="{{ name }}-left">
+    <rect x="0" y="4" width="4" height="8" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-right">
+    <rect x="12" y="4" width="4" height="8" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-topleft">
+    <rect x="0" y="0" width="4" height="4" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-topright">
+    <rect x="12" y="0" width="4" height="4" fill="{{ bg }}"/>
+  </g>
+  <g id="{{ name }}-bottomleft">
+    <rect x="0" y="12" width="4" height="4" fill="{{ bg }}"/>
+    <rect x="0" y="14" width="4" height="2" fill="{{ accent }}"/>
+  </g>
+  <g id="{{ name }}-bottomright">
+    <rect x="12" y="12" width="4" height="4" fill="{{ bg }}"/>
+    <rect x="12" y="14" width="4" height="2" fill="{{ accent }}"/>
+  </g>
+{%- endmacro %}
+
+{%- macro pill_frame(name, fill, pad) %}
+  <g id="{{ name }}">
+    <rect x="4" y="4" width="8" height="8" fill="{{ fill }}"/>
+  </g>
+  <g id="{{ name }}-top">
+    <rect x="4" y="0" width="8" height="4" fill="#000000" fill-opacity="0"/>
+    <rect x="4" y="{{ pad }}" width="8" height="{{ 4 - pad }}" fill="{{ fill }}"/>
+  </g>
+  <g id="{{ name }}-bottom">
+    <rect x="4" y="12" width="8" height="4" fill="#000000" fill-opacity="0"/>
+    <rect x="4" y="12" width="8" height="{{ 4 - pad }}" fill="{{ fill }}"/>
+  </g>
+  <g id="{{ name }}-left">
+    <rect x="0" y="4" width="4" height="8" fill="#000000" fill-opacity="0"/>
+    <rect x="{{ pad }}" y="4" width="{{ 4 - pad }}" height="8" fill="{{ fill }}"/>
+  </g>
+  <g id="{{ name }}-right">
+    <rect x="12" y="4" width="4" height="8" fill="#000000" fill-opacity="0"/>
+    <rect x="12" y="4" width="{{ 4 - pad }}" height="8" fill="{{ fill }}"/>
+  </g>
+  <g id="{{ name }}-topleft">
+    <rect x="0" y="0" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 4,{{ pad }} A {{ 4 - pad }},{{ 4 - pad }} 0 0 0 {{ pad }},4 L 4,4 Z" fill="{{ fill }}"/>
+  </g>
+  <g id="{{ name }}-topright">
+    <rect x="12" y="0" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M 12,{{ pad }} A {{ 4 - pad }},{{ 4 - pad }} 0 0 1 {{ 16 - pad }},4 L 12,4 Z" fill="{{ fill }}"/>
+  </g>
+  <g id="{{ name }}-bottomleft">
+    <rect x="0" y="12" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M {{ pad }},12 A {{ 4 - pad }},{{ 4 - pad }} 0 0 0 4,{{ 16 - pad }} L 4,12 Z" fill="{{ fill }}"/>
+  </g>
+  <g id="{{ name }}-bottomright">
+    <rect x="12" y="12" width="4" height="4" fill="#000000" fill-opacity="0"/>
+    <path d="M {{ 16 - pad }},12 A {{ 4 - pad }},{{ 4 - pad }} 0 0 1 12,{{ 16 - pad }} L 12,12 Z" fill="{{ fill }}"/>
+  </g>
+{%- endmacro %}
+
+{%- macro arrow_quad(prefix, state, color) %}
+  <g id="{{ prefix }}-up-{{ state }}">
+    <rect x="0" y="0" width="10" height="10" fill="#000000" fill-opacity="0"/>
+    <path d="M 2,6.5 L 5,3.5 L 8,6.5" fill="none" stroke="{{ color }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="{{ prefix }}-down-{{ state }}">
+    <rect x="0" y="0" width="10" height="10" fill="#000000" fill-opacity="0"/>
+    <path d="M 2,3.5 L 5,6.5 L 8,3.5" fill="none" stroke="{{ color }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="{{ prefix }}-left-{{ state }}">
+    <rect x="0" y="0" width="10" height="10" fill="#000000" fill-opacity="0"/>
+    <path d="M 6.5,2 L 3.5,5 L 6.5,8" fill="none" stroke="{{ color }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="{{ prefix }}-right-{{ state }}">
+    <rect x="0" y="0" width="10" height="10" fill="#000000" fill-opacity="0"/>
+    <path d="M 3.5,2 L 6.5,5 L 3.5,8" fill="none" stroke="{{ color }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+{%- endmacro %}
+
+{%- macro plus_minus_pair(prefix, state, color, size) %}
+  <g id="{{ prefix }}-plus-{{ state }}">
+    <rect x="0" y="0" width="{{ size }}" height="{{ size }}" fill="#000000" fill-opacity="0"/>
+    <path d="M 2.5,{{ size / 2 }} H {{ size - 2.5 }} M {{ size / 2 }},2.5 V {{ size - 2.5 }}" fill="none" stroke="{{ color }}" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g id="{{ prefix }}-minus-{{ state }}">
+    <rect x="0" y="0" width="{{ size }}" height="{{ size }}" fill="#000000" fill-opacity="0"/>
+    <path d="M 2.5,{{ size / 2 }} H {{ size - 2.5 }}" fill="none" stroke="{{ color }}" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+{%- endmacro %}
+
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Buttons -->
+  {{ nine_slice("button-normal", c_btn, c_border) }}
+  {{ nine_slice("button-focused", c_btn_hover, c_border) }}
+  {{ nine_slice("button-pressed", c_btn_press, c_accent) }}
+  {{ nine_slice("button-toggled", c_pc, c_accent) }}
+  {{ nine_slice("button-disabled", c_disabled_bg, c_border_subtle) }}
+  <g id="button-default-indicator">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <rect x="0.5" y="0.5" width="15" height="15" rx="3.5" fill="none" stroke="{{ c_accent }}" stroke-width="1"/>
+  </g>
+
+  <!-- Toolbar buttons (flat when normal, rounded fill on hover/toggle) -->
+  {{ nine_slice("tbutton-normal", "#00000000", "#00000000") }}
+  {{ nine_slice("tbutton-focused", c_item_hover, c_border_subtle) }}
+  {{ nine_slice("tbutton-pressed", c_btn_press, c_accent) }}
+  {{ nine_slice("tbutton-toggled", c_pc, c_accent) }}
+  {{ nine_slice("tbutton-disabled", "#00000000", "#00000000") }}
+
+  <!-- Menubar & Toolbar -->
+  {{ bar_bottom("menubar-normal", active.background.hex, c_border_subtle) }}
+  {{ nine_slice("menubaritem-normal", "#00000000", "#00000000") }}
+  {{ nine_slice("menubaritem-focused", c_item_hover, c_border_subtle) }}
+  {{ nine_slice("menubaritem-pressed", c_pc, c_accent) }}
+
+  <!-- LineEdit -->
+  {{ nine_slice("lineedit-normal", c_base, c_border) }}
+  {{ nine_slice("lineedit-focused", c_base, c_accent) }}
+  {{ nine_slice("lineedit-disabled", c_disabled_bg, c_border_subtle) }}
+
+  <!-- Tabs (flat Material You with 2px active underline) -->
+  {{ nine_slice("tab-normal", "#00000000", "#00000000") }}
+  {{ nine_slice("tab-focused", c_item_hover, c_border_subtle) }}
+  {{ tab_active("tab-pressed", c_item_hover, c_accent) }}
+  {{ tab_active("tab-toggled", c_base, c_accent) }}
+  {{ nine_slice("tab-disabled", "#00000000", "#00000000") }}
+  {{ bar_bottom("tabbarframe-normal", active.background.hex, c_border_subtle) }}
+  <g id="tab-tear">
+    <rect x="0" y="0" width="2" height="16" fill="{{ c_accent }}"/>
+  </g>
+  <g id="tab-close-normal">
+    <rect x="0" y="0" width="12" height="12" fill="#000000" fill-opacity="0"/>
+    <path d="M 3,3 L 9,9 M 9,3 L 3,9" fill="none" stroke="{{ c_disabled_fg }}" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g id="tab-close-focused">
+    <rect x="0" y="0" width="12" height="12" fill="#000000" fill-opacity="0"/>
+    <circle cx="6" cy="6" r="5.5" fill="{{ c_item_hover }}"/>
+    <path d="M 3.5,3.5 L 8.5,8.5 M 8.5,3.5 L 3.5,8.5" fill="none" stroke="{{ c_fg }}" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g id="tab-close-pressed">
+    <rect x="0" y="0" width="12" height="12" fill="#000000" fill-opacity="0"/>
+    <circle cx="6" cy="6" r="5.5" fill="{{ c_pc }}"/>
+    <path d="M 3.5,3.5 L 8.5,8.5 M 8.5,3.5 L 3.5,8.5" fill="none" stroke="{{ active.on_primary_container.hex }}" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g id="tab-close-disabled">
+    <rect x="0" y="0" width="12" height="12" fill="#000000" fill-opacity="0"/>
+    <path d="M 3.5,3.5 L 8.5,8.5 M 8.5,3.5 L 3.5,8.5" fill="none" stroke="{{ c_border }}" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Generic / Group Frames -->
+  {{ nine_slice_border_only("common-normal", c_border_subtle) }}
+  {{ nine_slice_border_only("common-focused", c_accent) }}
+  {{ nine_slice_border_only("common-disabled", c_border_subtle) }}
+  {{ nine_slice_border_only("group-normal", c_border_subtle) }}
+
+  <!-- HeaderSection -->
+  {{ bar_bottom("header-normal", c_header, c_border_subtle) }}
+  {{ bar_bottom("header-focused", c_item_hover, c_accent) }}
+  {{ bar_bottom("header-pressed", c_pc, c_accent) }}
+  {{ bar_bottom("header-toggled", c_header, c_accent) }}
+  {{ bar_bottom("header-disabled", c_disabled_bg, c_border_subtle) }}
+  <g id="header-separator">
+    <rect x="0" y="0" width="1" height="16" fill="{{ c_border_subtle }}"/>
+  </g>
+
+  <!-- ItemView -->
+  {{ nine_slice("itemview-normal", "#00000000", "#00000000") }}
+  {{ nine_slice("itemview-focused", c_item_hover, c_item_hover) }}
+  {{ nine_slice("itemview-pressed", c_pc, c_pc) }}
+  {{ nine_slice("itemview-toggled", c_pc, c_pc) }}
+  {{ nine_slice("itemview-disabled", "#00000000", "#00000000") }}
+
+  <!-- Menu & MenuItem & ToolTip -->
+  {{ nine_slice("menu-normal", c_menu, c_border) }}
+  {{ nine_slice("menuitem-normal", "#00000000", "#00000000") }}
+  {{ nine_slice("menuitem-focused", c_pc, c_pc) }}
+  {{ nine_slice("menuitem-pressed", c_pc, c_pc) }}
+  {{ nine_slice("menuitem-disabled", "#00000000", "#00000000") }}
+  <g id="menuitem-separator">
+    <rect x="0" y="0" width="16" height="8" fill="#000000" fill-opacity="0"/>
+    <rect x="0" y="4" width="16" height="1" fill="{{ c_border_subtle }}"/>
+  </g>
+  <g id="menuitem-tearoff-normal">
+    <rect x="0" y="0" width="20" height="8" fill="#000000" fill-opacity="0"/>
+    <rect x="2" y="3" width="16" height="2" rx="1" fill="{{ c_border }}"/>
+  </g>
+  <g id="menuitem-tearoff-focused">
+    <rect x="0" y="0" width="20" height="8" fill="#000000" fill-opacity="0"/>
+    <rect x="2" y="3" width="16" height="2" rx="1" fill="{{ c_accent }}"/>
+  </g>
+  {{ nine_slice("tooltip-normal", c_tooltip_bg, c_border) }}
+
+  <!-- Progressbar -->
+  {{ pill_frame("progress-normal", c_trough, 0) }}
+  {{ pill_frame("progress-disabled", c_disabled_bg, 0) }}
+  {{ pill_frame("progress-pattern-normal", c_accent, 0) }}
+  {{ pill_frame("progress-pattern-disabled", c_disabled_fg, 0) }}
+
+  <!-- Slider & Handle -->
+  {{ pill_frame("slider-normal", c_trough, 0) }}
+  {{ pill_frame("slider-disabled", c_disabled_bg, 0) }}
+  <g id="slider-tick">
+    <rect x="0" y="0" width="5" height="1" fill="{{ c_border }}"/>
+  </g>
+  <g id="slidercursor-normal">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="6.5" fill="{{ c_accent }}"/>
+  </g>
+  <g id="slidercursor-focused">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="7.5" fill="{{ c_accent }}"/>
+  </g>
+  <g id="slidercursor-pressed">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="7.5" fill="{{ c_fg }}"/>
+  </g>
+  <g id="slidercursor-disabled">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="6" fill="{{ c_disabled_fg }}"/>
+  </g>
+  <g id="slidercursor-tickless-normal">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="6.5" fill="{{ c_accent }}"/>
+  </g>
+  <g id="slidercursor-tickless-focused">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="7.5" fill="{{ c_accent }}"/>
+  </g>
+  <g id="slidercursor-tickless-pressed">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="7.5" fill="{{ c_fg }}"/>
+  </g>
+  <g id="slidercursor-tickless-disabled">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="6" fill="{{ c_disabled_fg }}"/>
+  </g>
+
+  <!-- Scrollbar Pill & Invisible Grip -->
+  {{ pill_frame("scrollbarslider-normal", c_scroll, 2) }}
+  {{ pill_frame("scrollbarslider-focused", c_scroll_hover, 1) }}
+  {{ pill_frame("scrollbarslider-pressed", c_accent, 1) }}
+  <g id="grip-normal"><rect x="0" y="0" width="4" height="4" fill="#000000" fill-opacity="0"/></g>
+  <g id="grip-focused"><rect x="0" y="0" width="4" height="4" fill="#000000" fill-opacity="0"/></g>
+  <g id="grip-pressed"><rect x="0" y="0" width="4" height="4" fill="#000000" fill-opacity="0"/></g>
+
+  <!-- CheckBox -->
+  <g id="checkbox-normal">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <rect x="1" y="1" width="14" height="14" rx="3.5" fill="{{ c_base }}" stroke="{{ c_border }}" stroke-width="1.5"/>
+  </g>
+  <g id="checkbox-focused">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <rect x="1" y="1" width="14" height="14" rx="3.5" fill="{{ c_btn_hover }}" stroke="{{ c_accent }}" stroke-width="1.5"/>
+  </g>
+  <g id="checkbox-disabled">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <rect x="1" y="1" width="14" height="14" rx="3.5" fill="{{ c_disabled_bg }}" stroke="{{ c_border_subtle }}" stroke-width="1.5"/>
+  </g>
+  <g id="checkbox-checked-normal">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <rect x="0.5" y="0.5" width="15" height="15" rx="4" fill="{{ c_accent }}"/>
+    <path d="M 4,8.2 L 6.8,11 L 12.2,5.2" fill="none" stroke="{{ c_on_accent }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="checkbox-checked-focused">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <rect x="0.5" y="0.5" width="15" height="15" rx="4" fill="{{ c_accent }}" stroke="{{ c_fg }}" stroke-width="1"/>
+    <path d="M 4,8.2 L 6.8,11 L 12.2,5.2" fill="none" stroke="{{ c_on_accent }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="checkbox-checked-disabled">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <rect x="0.5" y="0.5" width="15" height="15" rx="4" fill="{{ c_disabled_bg }}"/>
+    <path d="M 4,8.2 L 6.8,11 L 12.2,5.2" fill="none" stroke="{{ c_disabled_fg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="checkbox-tristate-normal">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <rect x="0.5" y="0.5" width="15" height="15" rx="4" fill="{{ c_accent }}"/>
+    <path d="M 4.5,8 H 11.5" fill="none" stroke="{{ c_on_accent }}" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="checkbox-tristate-focused">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <rect x="0.5" y="0.5" width="15" height="15" rx="4" fill="{{ c_accent }}" stroke="{{ c_fg }}" stroke-width="1"/>
+    <path d="M 4.5,8 H 11.5" fill="none" stroke="{{ c_on_accent }}" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- RadioButton -->
+  <g id="radio-normal">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="6.8" fill="{{ c_base }}" stroke="{{ c_border }}" stroke-width="1.5"/>
+  </g>
+  <g id="radio-focused">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="6.8" fill="{{ c_btn_hover }}" stroke="{{ c_accent }}" stroke-width="1.5"/>
+  </g>
+  <g id="radio-disabled">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="6.8" fill="{{ c_disabled_bg }}" stroke="{{ c_border_subtle }}" stroke-width="1.5"/>
+  </g>
+  <g id="radio-checked-normal">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="7.5" fill="{{ c_accent }}"/>
+    <circle cx="8" cy="8" r="3" fill="{{ c_on_accent }}"/>
+  </g>
+  <g id="radio-checked-focused">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="7.5" fill="{{ c_accent }}" stroke="{{ c_fg }}" stroke-width="1"/>
+    <circle cx="8" cy="8" r="3" fill="{{ c_on_accent }}"/>
+  </g>
+  <g id="radio-checked-disabled">
+    <rect x="0" y="0" width="16" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="8" cy="8" r="7.5" fill="{{ c_disabled_bg }}"/>
+    <circle cx="8" cy="8" r="3" fill="{{ c_disabled_fg }}"/>
+  </g>
+
+  <!-- Indicator Arrows & SpinBox Arrows -->
+  {{ arrow_quad("arrow", "normal", c_fg) }}
+  {{ arrow_quad("arrow", "focused", c_accent) }}
+  {{ arrow_quad("arrow", "pressed", c_accent) }}
+  {{ arrow_quad("arrow", "disabled", c_disabled_fg) }}
+
+  {{ arrow_quad("iarrow", "normal", c_fg) }}
+  {{ arrow_quad("iarrow", "focused", c_accent) }}
+  {{ arrow_quad("iarrow", "pressed", c_accent) }}
+  {{ arrow_quad("iarrow", "disabled", c_disabled_fg) }}
+  {{ plus_minus_pair("iarrow", "normal", c_fg, 10) }}
+  {{ plus_minus_pair("iarrow", "focused", c_accent, 10) }}
+  {{ plus_minus_pair("iarrow", "pressed", c_accent, 10) }}
+  {{ plus_minus_pair("iarrow", "disabled", c_disabled_fg, 10) }}
+  <g id="iarrow-separator-top-normal"><rect x="0" y="0" width="1" height="4" fill="{{ c_border_subtle }}"/></g>
+  <g id="iarrow-separator-normal"><rect x="0" y="0" width="1" height="8" fill="{{ c_border_subtle }}"/></g>
+  <g id="iarrow-separator-bottom-normal"><rect x="0" y="0" width="1" height="4" fill="{{ c_border_subtle }}"/></g>
+
+  <!-- TreeExpander (modern chevrons: right for collapsed/plus, down for expanded/minus) -->
+  <g id="tree-plus-normal">
+    <rect x="0" y="0" width="11" height="11" fill="#000000" fill-opacity="0"/>
+    <path d="M 4,2.5 L 7.5,5.5 L 4,8.5" fill="none" stroke="{{ c_fg }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="tree-plus-focused">
+    <rect x="0" y="0" width="11" height="11" fill="#000000" fill-opacity="0"/>
+    <path d="M 4,2.5 L 7.5,5.5 L 4,8.5" fill="none" stroke="{{ c_accent }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="tree-plus-pressed">
+    <rect x="0" y="0" width="11" height="11" fill="#000000" fill-opacity="0"/>
+    <path d="M 4,2.5 L 7.5,5.5 L 4,8.5" fill="none" stroke="{{ c_accent }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="tree-plus-disabled">
+    <rect x="0" y="0" width="11" height="11" fill="#000000" fill-opacity="0"/>
+    <path d="M 4,2.5 L 7.5,5.5 L 4,8.5" fill="none" stroke="{{ c_disabled_fg }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="tree-minus-normal">
+    <rect x="0" y="0" width="11" height="11" fill="#000000" fill-opacity="0"/>
+    <path d="M 2.5,4 L 5.5,7.5 L 8.5,4" fill="none" stroke="{{ c_fg }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="tree-minus-focused">
+    <rect x="0" y="0" width="11" height="11" fill="#000000" fill-opacity="0"/>
+    <path d="M 2.5,4 L 5.5,7.5 L 8.5,4" fill="none" stroke="{{ c_accent }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="tree-minus-pressed">
+    <rect x="0" y="0" width="11" height="11" fill="#000000" fill-opacity="0"/>
+    <path d="M 2.5,4 L 5.5,7.5 L 8.5,4" fill="none" stroke="{{ c_accent }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="tree-minus-disabled">
+    <rect x="0" y="0" width="11" height="11" fill="#000000" fill-opacity="0"/>
+    <path d="M 2.5,4 L 5.5,7.5 L 8.5,4" fill="none" stroke="{{ c_disabled_fg }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Toolbar Handle, Resize Grip, TitleBar -->
+  <g id="toolbar-handle">
+    <rect x="0" y="0" width="8" height="16" fill="#000000" fill-opacity="0"/>
+    <circle cx="4" cy="5" r="1" fill="{{ c_border }}"/>
+    <circle cx="4" cy="8" r="1" fill="{{ c_border }}"/>
+    <circle cx="4" cy="11" r="1" fill="{{ c_border }}"/>
+  </g>
+  <g id="resize-grip">
+    <rect x="0" y="0" width="12" height="12" fill="#000000" fill-opacity="0"/>
+    <circle cx="9.5" cy="9.5" r="1" fill="{{ c_border }}"/>
+    <circle cx="6.5" cy="9.5" r="1" fill="{{ c_border }}"/>
+    <circle cx="9.5" cy="6.5" r="1" fill="{{ c_border }}"/>
+  </g>
+  <g id="titlebar-normal">
+    <rect x="0" y="0" width="16" height="16" fill="{{ c_header }}"/>
+  </g>
+  <g id="titlebar-focused">
+    <rect x="0" y="0" width="16" height="16" fill="{{ c_header }}"/>
+  </g>
+</svg>
