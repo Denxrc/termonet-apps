@@ -1,0 +1,4 @@
+version = 1
+name = "Wayloop"
+template = "wayloop.tmpl"
+output_path = "~/.config/wayloop/colors.toml"

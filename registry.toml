@@ -252,3 +252,17 @@ template_version = 2
 min_termonet_version = "2.0.0"
 rule_sha256 = "6cf847f712b1d190973195cf3fcf5a44f29db3eb79b74d68638c559623e5c797"
 template_sha256 = "bf43bbd9908afa1663a62c128d7bb59719f6c8b3fae71c76895eead572e503a9"
+
+[[programs]]
+id = "wayloop"
+name = "Wayloop"
+category = "other"
+description = "Wayloop screen capture and clipboard daemon Material You palette"
+description_ru = "Палитра Material You для Wayloop — демона захвата экрана и буфера обмена"
+rule = "rules/wayloop.toml"
+template = "templates/wayloop.tmpl"
+rule_version = 1
+template_version = 1
+min_termonet_version = "2.0.0"
+rule_sha256 = "65a794585be4b17f7fd870f9343dea86a2b32a5eee48420073e463d99c2d21e5"
+template_sha256 = "58ce9ad5e21ca77a6bebfba839f6ef54e7ca03eba70a26aed40a10d35f3975e2"

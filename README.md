@@ -74,6 +74,12 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `obs-studio` | OBS Studio | `media` | `~/.config/obs-studio/themes/termonet.ovt` | `—` |
 
+### Utilities & Apps
+
+| ID | Program | Category | Output Path | Target Config |
+| :--- | :--- | :--- | :--- | :--- |
+| `wayloop` | Wayloop | `other` | `~/.config/wayloop/colors.toml` | `—` |
+
 > [!NOTE]
 > **GTK 3 & GTK 4 (`gtk-3`, `gtk-4`):** In Termonet `v2.0.0+`, both rules automatically create and non-destructively patch `~/.config/gtk-3.0/settings.ini` (`gtk-theme-name` and `gtk-application-prefer-dark-theme`) and `~/.config/gtk-4.0/settings.ini` (`gtk-application-prefer-dark-theme`) whenever you apply or toggle dark/light themes, preserving your existing fonts, icons, and comments. For GTK 3 to read Material You CSS variables (`@window_bg_color`, `@accent_bg_color`, etc.), the `adw-gtk3` theme package still needs to be installed on your system (under GNOME sessions, `gsettings` may override `settings.ini`).
 >

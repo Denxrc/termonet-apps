@@ -74,6 +74,12 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `obs-studio` | OBS Studio | `media` | `~/.config/obs-studio/themes/termonet.ovt` | `—` |
 
+### Утилиты и приложения
+
+| ID | Программа | Категория | Файл палитры | Целевой конфиг |
+| :--- | :--- | :--- | :--- | :--- |
+| `wayloop` | Wayloop | `other` | `~/.config/wayloop/colors.toml` | `—` |
+
 > [!NOTE]
 > **GTK 3 и GTK 4 (`gtk-3`, `gtk-4`):** В Termonet `v2.0.0+` оба правила автоматически создают и недеструктивно патчат `~/.config/gtk-3.0/settings.ini` (`gtk-theme-name` и `gtk-application-prefer-dark-theme`) и `~/.config/gtk-4.0/settings.ini` (`gtk-application-prefer-dark-theme`) при применении и переключении тёмной/светлой темы, сохраняя ваши шрифты, иконки и комментарии. Чтобы GTK 3 подхватывал CSS-переменные Material You (`@window_bg_color`, `@accent_bg_color` и др.), в системе по-прежнему должен быть установлен пакет темы `adw-gtk3` (в сессиях GNOME `gsettings` может перекрывать `settings.ini`).
 >
